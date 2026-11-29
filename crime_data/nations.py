@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import io
 import re
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import unquote, urljoin, urlsplit
 
 import pandas as pd
 import requests
@@ -37,9 +37,9 @@ SCOTLAND_ANSWER_URL = (
     "https://www.parliament.scot/chamber-and-committees/questions-and-answers/"
     "question?ref=S6W-43088"
 )
-PSNI_REPORT_URL = (
-    "https://www.psni.police.uk/system/files/2025-11/744575614/"
-    "Police%20Recorded%20Crime%20in%20Northern%20Ireland%201998-99%20to%202024-25.pdf"
+PSNI_PUBLICATIONS_URL = (
+    "https://www.psni.police.uk/about-us/our-publications-and-reports/"
+    "official-statistics/police-recorded-crime-statistics"
 )
 
 _UA = {"User-Agent": "uk_decline/0.1 (crime statistics research)"}
@@ -90,6 +90,37 @@ def _ons_download(landing_path: str, version_pattern: str | None = None) -> byte
 def _scotland_counts() -> dict[int, int]:
     page = _get(SCOTLAND_ANSWER_URL, ("parliament.scot",))
     return _extract_scotland_counts(page.text)
+
+
+def _psni_report_url(html: str) -> str:
+    """Resolve the newest annual trends PDF, excluding monthly/outcomes reports."""
+    editions: dict[int, set[str]] = {}
+    for link in BeautifulSoup(html, "html.parser").find_all("a", href=True):
+        url = urljoin(PSNI_PUBLICATIONS_URL, link["href"])
+        match = re.search(
+            r"/Police Recorded Crime in Northern Ireland 1998[- ]99 to "
+            r"(20\d{2})[- ](\d{2})\.pdf$",
+            unquote(urlsplit(url).path), re.IGNORECASE,
+        )
+        if match is None:
+            continue
+        _ensure_host(url, ("psni.police.uk",))
+        start, end = map(int, match.groups())
+        if urlsplit(url).scheme != "https" or (start + 1) % 100 != end:
+            raise ValueError("Invalid PSNI annual report link")
+        editions.setdefault(start + 1, set()).add(url)
+    if not editions:
+        raise ValueError("PSNI annual trends PDF not found on publication page")
+    latest = editions[max(editions)]
+    if len(latest) != 1:
+        raise ValueError("Ambiguous latest PSNI annual trends PDF")
+    return next(iter(latest))
+
+
+def _psni_counts() -> dict[int, int]:
+    landing = _get(PSNI_PUBLICATIONS_URL, ("psni.police.uk",))
+    report = _get(_psni_report_url(landing.text), ("psni.police.uk",))
+    return _extract_psni_counts(report.content)
 
 
 def _period_end_year(value) -> int | None:
@@ -324,12 +355,12 @@ def build_rows(start: int = 2000) -> list[dict]:
         ONS_POPULATION_PATH, r"/ukpopulationestimates\d+to\d+$"
     )
     scotland_counts = _scotland_counts()
-    psni_report = _get(PSNI_REPORT_URL, ("psni.police.uk",)).content
+    psni_counts = _psni_counts()
 
     return _assemble_rows(
         _extract_england_wales_rates(england_wales_workbook),
         scotland_counts,
-        _extract_psni_counts(psni_report),
+        psni_counts,
         _extract_population(population_workbook, "Table 14"),
         _extract_population(population_workbook, "Table 17"),
         start,

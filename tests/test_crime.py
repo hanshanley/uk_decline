@@ -460,6 +460,72 @@ def test_homicide_download_rejects_incomplete_responses_and_off_host_redirects(m
         nations._get(nations.SCOTLAND_ANSWER_URL, ("parliament.scot",))
 
 
+def _psni_link(edition="2025-26", directory="2026-11/108352368"):
+    return (
+        f"/system/files/{directory}/Police%20Recorded%20Crime%20in%20Northern%20Ireland"
+        f"%201998-99%20to%20{edition}.pdf"
+    )
+
+
+def test_psni_fetch_discovers_newest_annual_report_instead_of_retired_url(monkeypatch):
+    old = _psni_link("2024-25", "2025-11/744575614")
+    latest = _psni_link()
+    html = (
+        f'<a href="{old}">Previous annual report</a>'
+        '<a href="/system/files/monthly.pdf">Monthly update</a>'
+        f'<a href="{latest}">Annual report</a><a href="{latest}">PDF download</a>'
+    )
+    requested = []
+
+    def get(url, allowed):
+        requested.append((url, allowed))
+        response = nations.requests.Response()
+        response.status_code = 200
+        response._content = html.encode() if url == nations.PSNI_PUBLICATIONS_URL else b"new report"
+        return response
+
+    def extract(report):
+        assert report == b"new report"
+        return {2024: 18, 2025: 15}
+
+    monkeypatch.setattr(nations, "_get", get)
+    monkeypatch.setattr(nations, "_extract_psni_counts", extract)
+    assert nations._psni_counts() == {2024: 18, 2025: 15}
+    assert requested == [
+        (nations.PSNI_PUBLICATIONS_URL, ("psni.police.uk",)),
+        ("https://www.psni.police.uk" + latest, ("psni.police.uk",)),
+    ]
+
+
+@pytest.mark.parametrize("links, message", [
+    (["/system/files/monthly.pdf"], "not found"),
+    ([_psni_link("2025-27")], "Invalid"),
+    ([_psni_link(), _psni_link(directory="another-edition")], "Ambiguous"),
+    (["https://example.org" + _psni_link()], "untrusted host"),
+    (["http://www.psni.police.uk" + _psni_link()], "Invalid"),
+])
+def test_psni_discovery_rejects_missing_ambiguous_or_invalid_reports(links, message):
+    html = "".join(f'<a href="{url}">Report</a>' for url in links)
+    with pytest.raises(ValueError, match=message):
+        nations._psni_report_url(html)
+
+
+def test_psni_discovery_failure_does_not_fetch_a_saved_or_retired_report(monkeypatch):
+    requested = []
+
+    def get(url, allowed):
+        requested.append(url)
+        response = nations.requests.Response()
+        response.status_code = 200
+        response._content = b"<p>No annual report</p>"
+        return response
+
+    monkeypatch.setattr(nations, "_get", get)
+    with pytest.raises(ValueError, match="not found"):
+        nations._psni_counts()
+    assert requested == [nations.PSNI_PUBLICATIONS_URL]
+
+
 def test_scottish_homicide_uses_population_within_financial_year():
     rows = nations._assemble_rows(
         england_wales_rates={},

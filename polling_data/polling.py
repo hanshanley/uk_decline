@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 from datetime import datetime, timezone
+from decimal import Decimal
 import hashlib
 import json
 import math
@@ -238,6 +239,33 @@ def parse(html: str, retrieved: str) -> pd.DataFrame:
     return validate_polls(pd.DataFrame(records.values(), columns=RAW_FIELDS))
 
 
+def _equivalent_others(old: str, new: str) -> bool:
+    """Accept redundant zero-party detail, retaining the original in the revision log."""
+    for detailed, aggregate in ((old, new), (new, old)):
+        plain = re.fullmatch(r"(\d+(?:\.\d+)?)%", aggregate)
+        breakdown = re.fullmatch(
+            r"(\d+(?:\.\d+)?)%((?: [A-Za-z][A-Za-z ]*? \d+(?:\.\d+)?%)+)",
+            detailed,
+        )
+        if plain is None or breakdown is None:
+            continue
+        total = Decimal(plain[1])
+        parts = [
+            (label.casefold(), Decimal(value))
+            for label, value in re.findall(
+                r" ([A-Za-z][A-Za-z ]*?) (\d+(?:\.\d+)?)%", breakdown[2],
+            )
+        ]
+        labels = [label for label, _ in parts]
+        if (
+            0 <= total <= 100 and Decimal(breakdown[1]) == total
+            and "other" in labels and len(labels) == len(set(labels))
+            and all(value == (total if label == "other" else 0) for label, value in parts)
+        ):
+            return True
+    return False
+
+
 def _metadata_completed(old: dict, new: dict) -> bool:
     unreported = {"", "-", "\u2013", "\u2014", "TBA", "N/A"}
     old_results, new_results = (
@@ -253,7 +281,11 @@ def _metadata_completed(old: dict, new: dict) -> bool:
             )
         )
         and old_results.keys() <= new_results.keys()
-        and all(value in unreported or value == new_results[key] for key, value in old_results.items())
+        and all(
+            value in unreported or value == new_results[key]
+            or (key == "Others" and _equivalent_others(value, new_results[key]))
+            for key, value in old_results.items()
+        )
     )
 
 

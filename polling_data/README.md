@@ -113,7 +113,12 @@ Citation replacements are accepted only for a unique pollster/fieldwork match
 with unchanged client, geography, eligibility and selected-party percentages.
 Previously reported sample sizes and other results cannot change or disappear;
 unreported details may be completed when a preliminary citation is replaced
-by the full report. Date and citation revisions must remain one-to-one.
+by the full report. A redundant `Others` breakdown such as `2% YP 0% Other 2%`
+may become `2%` (or vice versa) when the citation changes: the total must match,
+every named party must be zero, and the `Other` remainder must equal the total.
+Changed totals, missing nonzero breakdowns and unknown components still fail.
+Both original result strings remain in the revision log.
+Date and citation revisions must remain one-to-one.
 The correction history retains both record IDs, citations, reported metadata,
 dates and snapshot provenance;
 the corrected poll replaces the old one rather than being counted twice.

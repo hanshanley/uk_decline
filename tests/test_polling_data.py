@@ -249,6 +249,46 @@ def test_citation_upgrade_rejects_changed_results_sample_scope_or_dates(change):
         polling.validate_polls(current, previous=previous)
 
 
+def _others_revision(old, new):
+    frames = []
+    for others, url in ((old, "article"), (new, "tables.pdf")):
+        html = _html([dict(firm="YouGov", url=f"https://example.org/{url}")])
+        html = html.replace('<td colspan="2">10%</td>', f'<td>4%</td><td>{others}</td>')
+        frames.append(polling.parse(html, "2026-10-18T20:00:00+00:00"))
+    return frames
+
+
+@pytest.mark.parametrize("old,new", [
+    ("2% YP 0% Other 2%", "2%"),
+    ("2%", "2% YP 0% Other 2%"),
+    ("2.5% YP 0% Other 2.5%", "2.5%"),
+])
+def test_citation_upgrade_accepts_redundant_zero_party_detail_and_audits_original(old, new):
+    previous, current = _others_revision(old, new)
+    accepted = polling.validate_polls(current, previous=previous)
+    assert len(accepted) == 1
+    revision, = polling.source_revisions(accepted, previous)
+    assert json.loads(revision["previous"]["reported_results"])["Others"] == old
+    assert json.loads(revision["current"]["reported_results"])["Others"] == new
+    assert revision["previous"]["poll_id"] != revision["current"]["poll_id"]
+    assert polling.source_revisions(accepted, accepted) == []
+
+
+@pytest.mark.parametrize("old,new", [
+    ("2% YP 0% Other 2%", "3%"),
+    ("2% YP 1% Other 1%", "2%"),
+    ("2% YP 0% Other 3%", "2%"),
+    ("2% YP TBA Other 2%", "2%"),
+    ("2% YP 0%", "2%"),
+    ("2% Other 2% Other 2%", "2%"),
+    ("2% YP 0% Other 2% trailing text", "2%"),
+])
+def test_citation_upgrade_rejects_changed_unknown_or_lost_nonzero_others_detail(old, new):
+    previous, current = _others_revision(old, new)
+    with pytest.raises(ValueError, match="lost previously published"):
+        polling.validate_polls(current, previous=previous)
+
+
 @pytest.mark.parametrize("side", ["previous", "current"])
 def test_citation_upgrade_rejects_ambiguous_same_firm_fieldwork(side):
     row = dict(firm="Firm", end="2026-10-09", label="6-9 Oct",

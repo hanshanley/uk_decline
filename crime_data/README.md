@@ -77,7 +77,11 @@ official series.
   official series, not a different crime definition. The release edition is curated;
   each fetch checks the answer, victim-count heading and complete reporting-year coverage.
 - **Northern Ireland:** PSNI *Trends in Police Recorded Crime*, divided by ONS mid-year
-  population estimates. Counts are reconstructed from the PDF's vector-bar heights
+  population estimates. Each refresh discovers the newest annual trends PDF on the
+  [official publication page](https://www.psni.police.uk/about-us/our-publications-and-reports/official-statistics/police-recorded-crime-statistics),
+  so replacing an annual edition does not leave a retired download URL in the pipeline.
+  Missing or ambiguous report links and failed downloads stop the refresh.
+  Counts are reconstructed from the PDF's vector-bar heights
   and rounded to integers, not read from a machine-readable table. Treat this as
   chart-derived data, with potential extraction/rounding error.
 - **Coverage:** reporting year 2000 to latest available.
