@@ -152,5 +152,59 @@
       "retrieved_utc": "2026-11-17T23:24:50+00:00",
       "snapshot_sha256": "918c9f8b72c540952cc3fbf5f3aa9f87fae9399bd1f6cc31fb3d550a66399652"
     }
+  },
+  {
+    "reason": "source citation update; same unique fieldwork and headline results, no loss of reported metadata",
+    "pollster": "More in Common",
+    "source_url": "https://www.moreincommon.org.uk/wp-content/uploads/2026/11/Nov-20th-to-Nov-23rd-voting-intention.xlsx",
+    "previous": {
+      "poll_id": "662a8c3c986bffc081c7",
+      "fieldwork_start": "2026-11-20 00:00:00",
+      "fieldwork_end": "2026-11-23 00:00:00",
+      "source_url": "https://x.com/LukeTryl/status/2125504290618060984",
+      "source_title": "\u2191 \"Latest voting intention. Reform back into the 20s, as Labour holds a 3-pt lead over the Conservatives\" . 25 November 2026 . Retrieved 25 November 2026 .",
+      "sample_size_reported": "2,533",
+      "reported_results": "{\"Con\": \"25%\", \"Grn\": \"7%\", \"LD\": \"10%\", \"Lab\": \"28%\", \"Lead\": \"3\", \"Others\": \"2%\", \"PC\": \"TBA\", \"RB\": \"5%\", \"Ref\": \"21%\", \"SNP\": \"2%\"}",
+      "retrieved_utc": "2026-11-25T18:20:22+00:00",
+      "snapshot_sha256": "171a96da985ad5207a1fe831ae518424ce0008a4c71726701717af4805a8bbb0"
+    },
+    "current": {
+      "poll_id": "f5b6140188211466e385",
+      "fieldwork_start": "2026-11-20 00:00:00",
+      "fieldwork_end": "2026-11-23 00:00:00",
+      "source_url": "https://www.moreincommon.org.uk/wp-content/uploads/2026/11/Nov-20th-to-Nov-23rd-voting-intention.xlsx",
+      "source_title": "\u2191 \"Voting Intention 23rd Nov\" . 25 November 2026 . Retrieved 27 November 2026 .",
+      "sample_size_reported": "2,533",
+      "reported_results": "{\"Con\": \"25%\", \"Grn\": \"7%\", \"LD\": \"10%\", \"Lab\": \"28%\", \"Lead\": \"3\", \"Others\": \"2%\", \"PC\": \"1%\", \"RB\": \"5%\", \"Ref\": \"21%\", \"SNP\": \"2%\"}",
+      "retrieved_utc": "2026-11-30T19:57:10+00:00",
+      "snapshot_sha256": "450c476439a580dfe4765a1354cada53eb6e551615097ba42ffe948b3a13c453"
+    }
+  },
+  {
+    "reason": "source citation update; same unique fieldwork and headline results, no loss of reported metadata",
+    "pollster": "YouGov",
+    "source_url": "https://ygo-assets-websites-editorial-emea.yougov.net/documents/VotingIntention_Results_261123_w.pdf",
+    "previous": {
+      "poll_id": "b6caa45cb8cfa3c7fadd",
+      "fieldwork_start": "2026-11-22 00:00:00",
+      "fieldwork_end": "2026-11-23 00:00:00",
+      "source_url": "https://yougov.com/en-gb/articles/56028-voting-intention-22-23-november-2026-lab-25-con-22-ref-22-ld-12-grn-10?_gl=1*1o6i3fj*_up*MQ..*_ga*MTY3MzU0OTQ2OS4xNzk1NTI5Njg5*_ga_JE93606XK0*czE3OTU1Mjk2ODgkbzEkZzAkdDE3OTU1Mjk2ODgkajYwJGwwJGg4NzI2ODM0Ng..",
+      "source_title": "\u2191 \"YouGov Survey Results\" . YouGov. 24 November 2026 . Retrieved 24 November 2026 .",
+      "sample_size_reported": "2,246",
+      "reported_results": "{\"Con\": \"22%\", \"Grn\": \"10%\", \"LD\": \"12%\", \"Lab\": \"25%\", \"Lead\": \"3\", \"Others\": \"2% YP 0% Other 2%\", \"PC\": \"1%\", \"RB\": \"4%\", \"Ref\": \"22%\", \"SNP\": \"2%\"}",
+      "retrieved_utc": "2026-11-25T18:20:22+00:00",
+      "snapshot_sha256": "171a96da985ad5207a1fe831ae518424ce0008a4c71726701717af4805a8bbb0"
+    },
+    "current": {
+      "poll_id": "7dbb919c7c6c4f6d7708",
+      "fieldwork_start": "2026-11-22 00:00:00",
+      "fieldwork_end": "2026-11-23 00:00:00",
+      "source_url": "https://ygo-assets-websites-editorial-emea.yougov.net/documents/VotingIntention_Results_261123_w.pdf",
+      "source_title": "\u2191 \"YouGov Survey Results\" (PDF) . YouGov. 24 November 2026 . Retrieved 27 November 2026 .",
+      "sample_size_reported": "2,246",
+      "reported_results": "{\"Con\": \"22%\", \"Grn\": \"10%\", \"LD\": \"12%\", \"Lab\": \"25%\", \"Lead\": \"3\", \"Others\": \"2%\", \"PC\": \"1%\", \"RB\": \"4%\", \"Ref\": \"22%\", \"SNP\": \"2%\"}",
+      "retrieved_utc": "2026-11-30T19:57:10+00:00",
+      "snapshot_sha256": "450c476439a580dfe4765a1354cada53eb6e551615097ba42ffe948b3a13c453"
+    }
   }
 ]

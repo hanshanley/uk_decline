@@ -62,7 +62,7 @@ GBR,United Kingdom,2021,emigration,all,480000.0,people,total,outflow,ONS Long-Te
 GBR,United Kingdom,2022,emigration,all,508000.0,people,total,outflow,ONS Long-Term International Migration
 GBR,United Kingdom,2023,emigration,all,593000.0,people,total,outflow,ONS Long-Term International Migration
 GBR,United Kingdom,2024,emigration,all,680000.0,people,total,outflow,ONS Long-Term International Migration
-GBR,United Kingdom,2025,emigration,all,642000.0,people,total,outflow,ONS Long-Term International Migration
+GBR,United Kingdom,2025,emigration,all,672000.0,people,total,outflow,ONS Long-Term International Migration
 GBR,United Kingdom,2012,emigration,british,151000.0,people,total,outflow,ONS Long-Term International Migration
 GBR,United Kingdom,2013,emigration,british,157000.0,people,total,outflow,ONS Long-Term International Migration
 GBR,United Kingdom,2014,emigration,british,161000.0,people,total,outflow,ONS Long-Term International Migration
@@ -90,7 +90,7 @@ GBR,United Kingdom,2021,emigration,eu,159000.0,people,total,outflow,ONS Long-Ter
 GBR,United Kingdom,2022,emigration,eu,151000.0,people,total,outflow,ONS Long-Term International Migration
 GBR,United Kingdom,2023,emigration,eu,156000.0,people,total,outflow,ONS Long-Term International Migration
 GBR,United Kingdom,2024,emigration,eu,155000.0,people,total,outflow,ONS Long-Term International Migration
-GBR,United Kingdom,2025,emigration,eu,118000.0,people,total,outflow,ONS Long-Term International Migration
+GBR,United Kingdom,2025,emigration,eu,130000.0,people,total,outflow,ONS Long-Term International Migration
 GBR,United Kingdom,2012,emigration,non_eu,169000.0,people,total,outflow,ONS Long-Term International Migration
 GBR,United Kingdom,2013,emigration,non_eu,171000.0,people,total,outflow,ONS Long-Term International Migration
 GBR,United Kingdom,2014,emigration,non_eu,154000.0,people,total,outflow,ONS Long-Term International Migration
@@ -104,7 +104,7 @@ GBR,United Kingdom,2021,emigration,non_eu,88000.0,people,total,outflow,ONS Long-
 GBR,United Kingdom,2022,emigration,non_eu,110000.0,people,total,outflow,ONS Long-Term International Migration
 GBR,United Kingdom,2023,emigration,non_eu,182000.0,people,total,outflow,ONS Long-Term International Migration
 GBR,United Kingdom,2024,emigration,non_eu,269000.0,people,total,outflow,ONS Long-Term International Migration
-GBR,United Kingdom,2025,emigration,non_eu,278000.0,people,total,outflow,ONS Long-Term International Migration
+GBR,United Kingdom,2025,emigration,non_eu,295000.0,people,total,outflow,ONS Long-Term International Migration
 GBR,United Kingdom,1964,emigration_by_origin,all,271000.0,people,total,outflow,"ONS Long-Term International Migration (IPS), 1964-2015 [ad hoc 006408]"
 GBR,United Kingdom,1965,emigration_by_origin,all,284000.0,people,total,outflow,"ONS Long-Term International Migration (IPS), 1964-2015 [ad hoc 006408]"
 GBR,United Kingdom,1966,emigration_by_origin,all,302000.0,people,total,outflow,"ONS Long-Term International Migration (IPS), 1964-2015 [ad hoc 006408]"
@@ -459,7 +459,7 @@ GBR,United Kingdom,2021,emigration_per_1000_pop,all,7.166532294186151,"per 1,000
 GBR,United Kingdom,2022,emigration_per_1000_pop,all,7.5107930687799405,"per 1,000 population",total,outflow,Derived: ONS Long-Term International Migration ÷ World Bank SP.POP.TOTL
 GBR,United Kingdom,2023,emigration_per_1000_pop,all,8.653649709599277,"per 1,000 population",total,outflow,Derived: ONS Long-Term International Migration ÷ World Bank SP.POP.TOTL
 GBR,United Kingdom,2024,emigration_per_1000_pop,all,9.815100821292996,"per 1,000 population",total,outflow,Derived: ONS Long-Term International Migration ÷ World Bank SP.POP.TOTL
-GBR,United Kingdom,2025,emigration_per_1000_pop,all,9.239138256076677,"per 1,000 population",total,outflow,Derived: ONS Long-Term International Migration ÷ World Bank SP.POP.TOTL
+GBR,United Kingdom,2025,emigration_per_1000_pop,all,9.670873688603624,"per 1,000 population",total,outflow,Derived: ONS Long-Term International Migration ÷ World Bank SP.POP.TOTL
 GBR,United Kingdom,2012,immigration,all,643000.0,people,total,inflow,ONS Long-Term International Migration
 GBR,United Kingdom,2013,immigration,all,713000.0,people,total,inflow,ONS Long-Term International Migration
 GBR,United Kingdom,2014,immigration,all,778000.0,people,total,inflow,ONS Long-Term International Migration
@@ -473,7 +473,7 @@ GBR,United Kingdom,2021,immigration,all,947000.0,people,total,inflow,ONS Long-Te
 GBR,United Kingdom,2022,immigration,all,1398000.0,people,total,inflow,ONS Long-Term International Migration
 GBR,United Kingdom,2023,immigration,all,1441000.0,people,total,inflow,ONS Long-Term International Migration
 GBR,United Kingdom,2024,immigration,all,1012000.0,people,total,inflow,ONS Long-Term International Migration
-GBR,United Kingdom,2025,immigration,all,813000.0,people,total,inflow,ONS Long-Term International Migration
+GBR,United Kingdom,2025,immigration,all,839000.0,people,total,inflow,ONS Long-Term International Migration
 GBR,United Kingdom,2012,immigration,british,79000.0,people,total,inflow,ONS Long-Term International Migration
 GBR,United Kingdom,2013,immigration,british,76000.0,people,total,inflow,ONS Long-Term International Migration
 GBR,United Kingdom,2014,immigration,british,81000.0,people,total,inflow,ONS Long-Term International Migration
@@ -501,7 +501,7 @@ GBR,United Kingdom,2021,immigration,eu,173000.0,people,total,inflow,ONS Long-Ter
 GBR,United Kingdom,2022,immigration,eu,141000.0,people,total,inflow,ONS Long-Term International Migration
 GBR,United Kingdom,2023,immigration,eu,103000.0,people,total,inflow,ONS Long-Term International Migration
 GBR,United Kingdom,2024,immigration,eu,91000.0,people,total,inflow,ONS Long-Term International Migration
-GBR,United Kingdom,2025,immigration,eu,76000.0,people,total,inflow,ONS Long-Term International Migration
+GBR,United Kingdom,2025,immigration,eu,92000.0,people,total,inflow,ONS Long-Term International Migration
 GBR,United Kingdom,2012,immigration,non_eu,230000.0,people,total,inflow,ONS Long-Term International Migration
 GBR,United Kingdom,2013,immigration,non_eu,234000.0,people,total,inflow,ONS Long-Term International Migration
 GBR,United Kingdom,2014,immigration,non_eu,241000.0,people,total,inflow,ONS Long-Term International Migration
@@ -515,7 +515,7 @@ GBR,United Kingdom,2021,immigration,non_eu,610000.0,people,total,inflow,ONS Long
 GBR,United Kingdom,2022,immigration,non_eu,1091000.0,people,total,inflow,ONS Long-Term International Migration
 GBR,United Kingdom,2023,immigration,non_eu,1188000.0,people,total,inflow,ONS Long-Term International Migration
 GBR,United Kingdom,2024,immigration,non_eu,780000.0,people,total,inflow,ONS Long-Term International Migration
-GBR,United Kingdom,2025,immigration,non_eu,627000.0,people,total,inflow,ONS Long-Term International Migration
+GBR,United Kingdom,2025,immigration,non_eu,636000.0,people,total,inflow,ONS Long-Term International Migration
 GBR,United Kingdom,1964,immigration_by_origin,all,211000.0,people,total,inflow,"ONS Long-Term International Migration (IPS), 1964-2015 [ad hoc 006408]"
 GBR,United Kingdom,1965,immigration_by_origin,all,206000.0,people,total,inflow,"ONS Long-Term International Migration (IPS), 1964-2015 [ad hoc 006408]"
 GBR,United Kingdom,1966,immigration_by_origin,all,219000.0,people,total,inflow,"ONS Long-Term International Migration (IPS), 1964-2015 [ad hoc 006408]"
@@ -870,7 +870,7 @@ GBR,United Kingdom,2021,immigration_per_1000_pop,all,14.13897100540476,"per 1,00
 GBR,United Kingdom,2022,immigration_per_1000_pop,all,20.669465964870778,"per 1,000 population",total,inflow,Derived: ONS Long-Term International Migration ÷ World Bank SP.POP.TOTL
 GBR,United Kingdom,2023,immigration_per_1000_pop,all,21.02851472433821,"per 1,000 population",total,inflow,Derived: ONS Long-Term International Migration ÷ World Bank SP.POP.TOTL
 GBR,United Kingdom,2024,immigration_per_1000_pop,all,14.60717945757134,"per 1,000 population",total,inflow,Derived: ONS Long-Term International Migration ÷ World Bank SP.POP.TOTL
-GBR,United Kingdom,2025,immigration_per_1000_pop,all,11.700030221480278,"per 1,000 population",total,inflow,Derived: ONS Long-Term International Migration ÷ World Bank SP.POP.TOTL
+GBR,United Kingdom,2025,immigration_per_1000_pop,all,12.074200929670297,"per 1,000 population",total,inflow,Derived: ONS Long-Term International Migration ÷ World Bank SP.POP.TOTL
 GBR,United Kingdom,2018,irregular_arrivals,air,4769.0,detections,irregular,count,Home Office Immigration System Statistics
 GBR,United Kingdom,2019,irregular_arrivals,air,5237.0,detections,irregular,count,Home Office Immigration System Statistics
 GBR,United Kingdom,2020,irregular_arrivals,air,2328.0,detections,irregular,count,Home Office Immigration System Statistics
@@ -948,7 +948,7 @@ GBR,United Kingdom,2021,net_migration,all,467000.0,people,total,net,ONS Long-Ter
 GBR,United Kingdom,2022,net_migration,all,891000.0,people,total,net,ONS Long-Term International Migration
 GBR,United Kingdom,2023,net_migration,all,848000.0,people,total,net,ONS Long-Term International Migration
 GBR,United Kingdom,2024,net_migration,all,331000.0,people,total,net,ONS Long-Term International Migration
-GBR,United Kingdom,2025,net_migration,all,171000.0,people,total,net,ONS Long-Term International Migration
+GBR,United Kingdom,2025,net_migration,all,167000.0,people,total,net,ONS Long-Term International Migration
 GBR,United Kingdom,2012,net_migration,british,-72000.0,people,total,net,ONS Long-Term International Migration
 GBR,United Kingdom,2013,net_migration,british,-81000.0,people,total,net,ONS Long-Term International Migration
 GBR,United Kingdom,2014,net_migration,british,-80000.0,people,total,net,ONS Long-Term International Migration
@@ -976,7 +976,7 @@ GBR,United Kingdom,2021,net_migration,eu,15000.0,people,total,net,ONS Long-Term 
 GBR,United Kingdom,2022,net_migration,eu,-9000.0,people,total,net,ONS Long-Term International Migration
 GBR,United Kingdom,2023,net_migration,eu,-53000.0,people,total,net,ONS Long-Term International Migration
 GBR,United Kingdom,2024,net_migration,eu,-63000.0,people,total,net,ONS Long-Term International Migration
-GBR,United Kingdom,2025,net_migration,eu,-42000.0,people,total,net,ONS Long-Term International Migration
+GBR,United Kingdom,2025,net_migration,eu,-38000.0,people,total,net,ONS Long-Term International Migration
 GBR,United Kingdom,2012,net_migration,non_eu,61000.0,people,total,net,ONS Long-Term International Migration
 GBR,United Kingdom,2013,net_migration,non_eu,63000.0,people,total,net,ONS Long-Term International Migration
 GBR,United Kingdom,2014,net_migration,non_eu,87000.0,people,total,net,ONS Long-Term International Migration
@@ -990,7 +990,7 @@ GBR,United Kingdom,2021,net_migration,non_eu,522000.0,people,total,net,ONS Long-
 GBR,United Kingdom,2022,net_migration,non_eu,981000.0,people,total,net,ONS Long-Term International Migration
 GBR,United Kingdom,2023,net_migration,non_eu,1005000.0,people,total,net,ONS Long-Term International Migration
 GBR,United Kingdom,2024,net_migration,non_eu,511000.0,people,total,net,ONS Long-Term International Migration
-GBR,United Kingdom,2025,net_migration,non_eu,350000.0,people,total,net,ONS Long-Term International Migration
+GBR,United Kingdom,2025,net_migration,non_eu,341000.0,people,total,net,ONS Long-Term International Migration
 GBR,United Kingdom,1964,net_migration_by_origin,all,-60000.0,people,total,net,"ONS Long-Term International Migration (IPS), 1964-2015 [ad hoc 006408]"
 GBR,United Kingdom,1965,net_migration_by_origin,all,-78000.0,people,total,net,"ONS Long-Term International Migration (IPS), 1964-2015 [ad hoc 006408]"
 GBR,United Kingdom,1966,net_migration_by_origin,all,-82000.0,people,total,net,"ONS Long-Term International Migration (IPS), 1964-2015 [ad hoc 006408]"
@@ -1345,7 +1345,7 @@ GBR,United Kingdom,2021,net_migration_per_1000_pop,all,6.97243871121861,"per 1,0
 GBR,United Kingdom,2022,net_migration_per_1000_pop,all,13.173457921816784,"per 1,000 population",total,net,Derived: ONS Long-Term International Migration ÷ World Bank SP.POP.TOTL
 GBR,United Kingdom,2023,net_migration_per_1000_pop,all,12.374865014738932,"per 1,000 population",total,net,Derived: ONS Long-Term International Migration ÷ World Bank SP.POP.TOTL
 GBR,United Kingdom,2024,net_migration_per_1000_pop,all,4.777644664482326,"per 1,000 population",total,net,Derived: ONS Long-Term International Migration ÷ World Bank SP.POP.TOTL
-GBR,United Kingdom,2025,net_migration_per_1000_pop,all,2.460891965403601,"per 1,000 population",total,net,Derived: ONS Long-Term International Migration ÷ World Bank SP.POP.TOTL
+GBR,United Kingdom,2025,net_migration_per_1000_pop,all,2.403327241066674,"per 1,000 population",total,net,Derived: ONS Long-Term International Migration ÷ World Bank SP.POP.TOTL
 GBR,United Kingdom,1960,net_migration_wb,all,19953.0,people,total,net,World Bank WDI
 GBR,United Kingdom,1961,net_migration_wb,all,52295.0,people,total,net,World Bank WDI
 GBR,United Kingdom,1962,net_migration_wb,all,76443.0,people,total,net,World Bank WDI
