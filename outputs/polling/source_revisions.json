@@ -206,5 +206,32 @@
       "retrieved_utc": "2026-11-30T19:57:10+00:00",
       "snapshot_sha256": "450c476439a580dfe4765a1354cada53eb6e551615097ba42ffe948b3a13c453"
     }
+  },
+  {
+    "reason": "source citation update; same unique fieldwork and headline results, no loss of reported metadata",
+    "pollster": "BMG Research",
+    "source_url": "https://bmgresearch.com/wp-content/uploads/2026/11/november-2026-omnibus-tables-for-the-i.xlsx",
+    "previous": {
+      "poll_id": "07153c495e7f310b280c",
+      "fieldwork_start": "2026-11-24 00:00:00",
+      "fieldwork_end": "2026-11-26 00:00:00",
+      "source_url": "https://inews.co.uk/news/politics/burnham-10-point-poll-lead-tories-reform-third-4931182",
+      "source_title": "\u2191 \"Reform's support eaten away by Restore as Labour pulls ahead in latest poll\" . The i Paper. 27 November 2026 . Retrieved 27 November 2026 .",
+      "sample_size_reported": "1,504",
+      "reported_results": "{\"Con\": \"22%\", \"Grn\": \"9%\", \"LD\": \"8%\", \"Lab\": \"32%\", \"Lead\": \"10\", \"Others\": \"2%\", \"PC\": \"1%\", \"RB\": \"4%\", \"Ref\": \"20%\", \"SNP\": \"2%\"}",
+      "retrieved_utc": "2026-11-30T19:57:10+00:00",
+      "snapshot_sha256": "450c476439a580dfe4765a1354cada53eb6e551615097ba42ffe948b3a13c453"
+    },
+    "current": {
+      "poll_id": "7533c46ca8d07f83ce16",
+      "fieldwork_start": "2026-11-24 00:00:00",
+      "fieldwork_end": "2026-11-26 00:00:00",
+      "source_url": "https://bmgresearch.com/wp-content/uploads/2026/11/november-2026-omnibus-tables-for-the-i.xlsx",
+      "source_title": "\u2191 \"Voting Intention 26th Nov\" . The i Paper. 27 November 2026 . Retrieved 2 December 2026 .",
+      "sample_size_reported": "1,504",
+      "reported_results": "{\"Con\": \"22%\", \"Grn\": \"9%\", \"LD\": \"8%\", \"Lab\": \"32%\", \"Lead\": \"10\", \"Others\": \"2%\", \"PC\": \"1%\", \"RB\": \"4%\", \"Ref\": \"20%\", \"SNP\": \"2%\"}",
+      "retrieved_utc": "2026-12-07T20:23:58+00:00",
+      "snapshot_sha256": "b5ac071922f665c3f239081cd04038feeb86520f0ee669aebeb14ce2fca8cc79"
+    }
   }
 ]

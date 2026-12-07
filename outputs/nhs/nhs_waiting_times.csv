@@ -377,7 +377,7 @@ Scotland,SCO,2011-08,2011-08-31,ae_4hr_pct,96.99022680382933,percent,Public Heal
 Scotland,SCO,2011-09,2011-09-30,ae_4hr_pct,95.96711917494822,percent,Public Health Scotland
 Scotland,SCO,2011-10,2011-10-31,ae_4hr_pct,95.89217518182969,percent,Public Health Scotland
 Scotland,SCO,2011-11,2011-11-30,ae_4hr_pct,96.26655362707926,percent,Public Health Scotland
-Scotland,SCO,2011-12,2011-12-31,ae_4hr_pct,94.75738640746741,percent,Public Health Scotland
+Scotland,SCO,2011-12,2011-12-31,ae_4hr_pct,94.74510835506108,percent,Public Health Scotland
 Scotland,SCO,2012-01,2012-01-31,ae_4hr_pct,94.33775091064093,percent,Public Health Scotland
 Scotland,SCO,2012-02,2012-02-29,ae_4hr_pct,94.44147009731364,percent,Public Health Scotland
 Scotland,SCO,2012-03,2012-03-31,ae_4hr_pct,95.37430167597766,percent,Public Health Scotland
@@ -471,9 +471,9 @@ Scotland,SCO,2019-06,2019-06-30,ae_4hr_pct,90.32832747397156,percent,Public Heal
 Scotland,SCO,2019-07,2019-07-31,ae_4hr_pct,91.20642862356587,percent,Public Health Scotland
 Scotland,SCO,2019-08,2019-08-31,ae_4hr_pct,90.57660280367705,percent,Public Health Scotland
 Scotland,SCO,2019-09,2019-09-30,ae_4hr_pct,89.27359715853368,percent,Public Health Scotland
-Scotland,SCO,2019-10,2019-10-31,ae_4hr_pct,87.7296875427883,percent,Public Health Scotland
-Scotland,SCO,2019-11,2019-11-30,ae_4hr_pct,85.53175603811992,percent,Public Health Scotland
-Scotland,SCO,2019-12,2019-12-31,ae_4hr_pct,83.82737699585626,percent,Public Health Scotland
+Scotland,SCO,2019-10,2019-10-31,ae_4hr_pct,88.02222005380766,percent,Public Health Scotland
+Scotland,SCO,2019-11,2019-11-30,ae_4hr_pct,85.88732535861133,percent,Public Health Scotland
+Scotland,SCO,2019-12,2019-12-31,ae_4hr_pct,83.824330346091,percent,Public Health Scotland
 Scotland,SCO,2020-01,2020-01-31,ae_4hr_pct,86.09911695801046,percent,Public Health Scotland
 Scotland,SCO,2020-02,2020-02-29,ae_4hr_pct,87.06414941445057,percent,Public Health Scotland
 Scotland,SCO,2020-03,2020-03-31,ae_4hr_pct,89.24573968881205,percent,Public Health Scotland
@@ -554,7 +554,8 @@ Scotland,SCO,2026-05,2026-05-31,ae_4hr_pct,67.62690791736105,percent,Public Heal
 Scotland,SCO,2026-06,2026-06-30,ae_4hr_pct,67.87875922073009,percent,Public Health Scotland
 Scotland,SCO,2026-07,2026-07-31,ae_4hr_pct,69.06280851063829,percent,Public Health Scotland
 Scotland,SCO,2026-08,2026-08-31,ae_4hr_pct,66.62536467040351,percent,Public Health Scotland
-Scotland,SCO,2026-09,2026-09-30,ae_4hr_pct,64.90790496468281,percent,Public Health Scotland
+Scotland,SCO,2026-09,2026-09-30,ae_4hr_pct,64.841951792428,percent,Public Health Scotland
+Scotland,SCO,2026-10,2026-10-31,ae_4hr_pct,63.085744142558575,percent,Public Health Scotland
 Wales,WAL,2009-10,2009-10-31,ae_4hr_pct,91.7,percent,StatsWales (Welsh Government)
 Wales,WAL,2009-11,2009-11-30,ae_4hr_pct,90.9,percent,StatsWales (Welsh Government)
 Wales,WAL,2009-12,2009-12-31,ae_4hr_pct,88.6,percent,StatsWales (Welsh Government)
@@ -1526,6 +1527,7 @@ Northern Ireland,NIR,2025-Q3,2025-09-30,diagnostics_6week_breach_pct,70.46018947
 Northern Ireland,NIR,2025-Q4,2025-12-31,diagnostics_6week_breach_pct,73.2629223418798,percent,Department of Health (NI)
 Northern Ireland,NIR,2026-Q1,2026-03-31,diagnostics_6week_breach_pct,68.23938122109705,percent,Department of Health (NI)
 Northern Ireland,NIR,2026-Q2,2026-06-30,diagnostics_6week_breach_pct,69.15572476151334,percent,Department of Health (NI)
+Northern Ireland,NIR,2026-Q3,2026-09-30,diagnostics_6week_breach_pct,70.84011937929381,percent,Department of Health (NI)
 Scotland,SCO,2007-09,2007-09-30,diagnostics_6week_breach_pct,13.98230709822369,percent,Public Health Scotland
 Scotland,SCO,2007-12,2007-12-31,diagnostics_6week_breach_pct,11.97526492140892,percent,Public Health Scotland
 Scotland,SCO,2008-01,2008-01-31,diagnostics_6week_breach_pct,11.102199223803364,percent,Public Health Scotland
@@ -3174,7 +3176,8 @@ Northern Ireland,NIR,2025-Q1,2025-03-31,rtt_waiting_list_total,529044.0,pathways
 Northern Ireland,NIR,2025-Q3,2025-09-30,rtt_waiting_list_total,542451.0,pathways / waits,Department of Health (NI)
 Northern Ireland,NIR,2025-Q4,2025-12-31,rtt_waiting_list_total,527062.0,pathways / waits,Department of Health (NI)
 Northern Ireland,NIR,2026-Q1,2026-03-31,rtt_waiting_list_total,510680.0,pathways / waits,Department of Health (NI)
-Northern Ireland,NIR,2026-Q2,2026-06-30,rtt_waiting_list_total,504537.0,pathways / waits,Department of Health (NI)
+Northern Ireland,NIR,2026-Q2,2026-06-30,rtt_waiting_list_total,504583.0,pathways / waits,Department of Health (NI)
+Northern Ireland,NIR,2026-Q3,2026-09-30,rtt_waiting_list_total,504741.0,pathways / waits,Department of Health (NI)
 Scotland,SCO,2012-10,2012-10-31,rtt_waiting_list_total,247125.0,pathways / waits,Public Health Scotland
 Scotland,SCO,2012-11,2012-11-30,rtt_waiting_list_total,257036.0,pathways / waits,Public Health Scotland
 Scotland,SCO,2012-12,2012-12-31,rtt_waiting_list_total,254704.0,pathways / waits,Public Health Scotland

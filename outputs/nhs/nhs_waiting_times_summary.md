@@ -12,7 +12,7 @@ Recorded elective pathways / ongoing waits, not unique people. Scotland sums out
 | England | 4.19M (Aug 2007) | 7.07M (Sep 2026) | Not like-for-like (community-service scope, sexual-health scope break) |
 | Scotland | 247k (Oct 2012) | 669k (Oct 2026) | ↑ 422k (worse) |
 | Wales | 392k (Sep 2011) | 721k (Sep 2026) | ↑ 329k (worse) |
-| Northern Ireland | 77k (Jun 2008) | 505k (Jun 2026) | Not like-for-like (encompass break) |
+| Northern Ireland | 77k (Jun 2008) | 505k (Sep 2026) | Not like-for-like (encompass break) |
 
 > Caveat: England/Wales report referral-to-treatment 'incomplete pathways'; Scotland reports 'ongoing waits' by stage of treatment; NI reports outpatient/inpatient/day-case waits separately (only outpatient waits are used here). These count waits, not unique people, and are not directly comparable across nations. England excludes non-English commissioned treatment entries and estimates for missing providers. It excludes sexual-health pathways from April 2013 and community-service pathways from February 2024. NI's encompass rollout from November 2023 introduces a break: the Department says encompass and legacy figures are not directly comparable.
 
@@ -47,7 +47,7 @@ Share of A&E attendances admitted, transferred or discharged within 4 hours (tar
 | Nation | First | Latest | Change |
 |---|---|---|---|
 | England | 88.6% (Apr 2018) | 74.0% (Oct 2026) | ↓ 14.6 pp (worse) |
-| Scotland | 96.6% (Jul 2007) | 64.9% (Sep 2026) | ↓ 31.7 pp (worse) |
+| Scotland | 96.6% (Jul 2007) | 63.1% (Oct 2026) | ↓ 33.5 pp (worse) |
 | Wales | 91.7% (Oct 2009) | 61.1% (Oct 2026) | ↓ 30.6 pp (worse) |
 | Northern Ireland | 91.4% (Apr 2008) | 41.7% (Sep 2026) | Not like-for-like (encompass break) |
 
@@ -75,7 +75,7 @@ Share of patients on the diagnostic-test waiting list who have been waiting 6 we
 | England | 1.3% (Jun 2012) | 22.6% (Sep 2026) | ↑ 21.3 pp (worse) |
 | Scotland | 14.0% (Sep 2007) | 27.5% (Sep 2026) | ↑ 13.5 pp (worse) |
 | Wales | 48.5% (Aug 2024) | 40.5% (Sep 2026) | ↓ 8.0 pp (better) |
-| Northern Ireland | 36.1% (Mar 2008) | 69.2% (Jun 2026) | Not like-for-like (encompass break) |
+| Northern Ireland | 36.1% (Mar 2008) | 70.8% (Sep 2026) | Not like-for-like (encompass break) |
 
 > Caveat: Diagnostic-test waiting lists cover different test sets per nation. NI's current target is 9 weeks, not the 6-week threshold shown here; its encompass rollout from November 2023 breaks comparability with legacy figures. Welsh six-week values use detailed bands available from August 2024 only; the historical over-eight-week series is a separate metric, not a substitute or a continuation of this series.
 
