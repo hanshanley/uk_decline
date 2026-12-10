@@ -33,7 +33,10 @@ def latest_workbook(html: str) -> tuple[int, str]:
         url = urljoin(PAGE, link["href"])
         if urlsplit(url).hostname != "eurydice.eacea.ec.europa.eu":
             continue
-        match = re.search(r"Open data_(20\d{2})[-_](20\d{2})(?:_\d+)?\.xlsx$", unquote(urlsplit(url).path))
+        match = re.search(
+            r"open[ _]data_(20\d{2})[-_](20\d{2})(?:_\d+)?\.xlsx$",
+            unquote(urlsplit(url).path), re.IGNORECASE,
+        )
         if match and int(match[2]) == int(match[1]) + 1:
             candidates.add((int(match[1]), url))
     if not candidates:

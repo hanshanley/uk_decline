@@ -846,6 +846,36 @@ def test_common_fee_source_resolves_reference_year_instead_of_download_publicati
     assert year == 2023 and "2025-09" in url
 
 
+def test_common_fee_source_discovers_renamed_latest_workbook_before_older_archive():
+    from tuition import common_year
+
+    # Eurydice renamed the latest file in December 2026 while the older archive
+    # retained its original capitalisation and encoded space.
+    url = "https://eurydice.eacea.ec.europa.eu/sites/default/files/2026-12/open_data_2023_2024.xlsx"
+    assert common_year.latest_workbook(
+        f'<a href="{url}">open data</a>'
+        '<a href="/sites/default/files/2026-12/Questionnaire_Student%20fee%20and%20support_2023-2024.xlsx">questionnaire</a>'
+        '<a href="/sites/default/files/2026-12/Open%20data_2022_2023.xlsx">open data</a>'
+        '<a href="https://untrusted.invalid/open_data_2025_2026.xlsx">Other</a>'
+    ) == (2023, url)
+
+
+def test_common_fee_source_rejects_ambiguous_or_invalid_renamed_workbooks():
+    import pytest
+    from tuition import common_year
+
+    with pytest.raises(ValueError, match="ambiguous"):
+        common_year.latest_workbook(
+            '<a href="/sites/default/files/2026-12/open_data_2023_2024.xlsx">Current</a>'
+            '<a href="/sites/default/files/2026-12/Open%20data_2023-2024.xlsx">Also current</a>'
+        )
+    with pytest.raises(ValueError, match="no dated"):
+        common_year.latest_workbook(
+            '<a href="/sites/default/files/2026-12/open_data_2023_2025.xlsx">Invalid years</a>'
+            '<a href="https://untrusted.invalid/open_data_2023_2024.xlsx">Other host</a>'
+        )
+
+
 def test_common_fee_refresh_preserves_reported_amounts_and_does_not_regress_the_year():
     import pytest
     from tuition import common_year
