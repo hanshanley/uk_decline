@@ -102,6 +102,7 @@ England,ENG,2026-07,2026-07-31,ae_4hr_pct,75.37352978307491,percent,NHS England
 England,ENG,2026-08,2026-08-31,ae_4hr_pct,75.06596913847248,percent,NHS England
 England,ENG,2026-09,2026-09-30,ae_4hr_pct,74.36331753480836,percent,NHS England
 England,ENG,2026-10,2026-10-31,ae_4hr_pct,73.96504356858999,percent,NHS England
+England,ENG,2026-11,2026-11-30,ae_4hr_pct,72.99998866826174,percent,NHS England
 Northern Ireland,NIR,2008-04,2008-04-30,ae_4hr_pct,91.37547090832985,percent,Department of Health (NI)
 Northern Ireland,NIR,2008-05,2008-05-31,ae_4hr_pct,91.62493004032547,percent,Department of Health (NI)
 Northern Ireland,NIR,2008-06,2008-06-30,ae_4hr_pct,90.88157914746719,percent,Department of Health (NI)
@@ -1454,6 +1455,7 @@ England,ENG,2026-06,2026-06-30,diagnostics_6week_breach_pct,23.295808569319814,p
 England,ENG,2026-07,2026-07-31,diagnostics_6week_breach_pct,23.132591701587344,percent,NHS England
 England,ENG,2026-08,2026-08-31,diagnostics_6week_breach_pct,24.67478055938944,percent,NHS England
 England,ENG,2026-09,2026-09-30,diagnostics_6week_breach_pct,22.55336592959972,percent,NHS England
+England,ENG,2026-10,2026-10-31,diagnostics_6week_breach_pct,20.398695527064618,percent,NHS England
 Northern Ireland,NIR,2008-Q1,2008-03-31,diagnostics_6week_breach_pct,36.09939951450109,percent,Department of Health (NI)
 Northern Ireland,NIR,2008-Q2,2008-06-30,diagnostics_6week_breach_pct,29.021365023702838,percent,Department of Health (NI)
 Northern Ireland,NIR,2008-Q3,2008-09-30,diagnostics_6week_breach_pct,31.30690161527166,percent,Department of Health (NI)
@@ -1754,7 +1756,8 @@ Scotland,SCO,2026-05,2026-05-31,diagnostics_6week_breach_pct,27.72438568227691,p
 Scotland,SCO,2026-06,2026-06-30,diagnostics_6week_breach_pct,27.716297320111682,percent,Public Health Scotland
 Scotland,SCO,2026-07,2026-07-31,diagnostics_6week_breach_pct,30.8718379538878,percent,Public Health Scotland
 Scotland,SCO,2026-08,2026-08-31,diagnostics_6week_breach_pct,29.497245878043604,percent,Public Health Scotland
-Scotland,SCO,2026-09,2026-09-30,diagnostics_6week_breach_pct,27.512302686422675,percent,Public Health Scotland
+Scotland,SCO,2026-09,2026-09-30,diagnostics_6week_breach_pct,27.440835660062625,percent,Public Health Scotland
+Scotland,SCO,2026-10,2026-10-31,diagnostics_6week_breach_pct,29.925429590403112,percent,Public Health Scotland
 Wales,WAL,2024-08,2024-08-31,diagnostics_6week_breach_pct,48.49487958124732,percent,StatsWales (Welsh Government)
 Wales,WAL,2024-09,2024-09-30,diagnostics_6week_breach_pct,46.66930436659233,percent,StatsWales (Welsh Government)
 Wales,WAL,2024-10,2024-10-31,diagnostics_6week_breach_pct,43.69105662123207,percent,StatsWales (Welsh Government)
@@ -2117,6 +2120,7 @@ England,ENG,2026-06,2026-06-30,rtt_median_wait_weeks,11.5,weeks,NHS England
 England,ENG,2026-07,2026-07-31,rtt_median_wait_weeks,11.5,weeks,NHS England
 England,ENG,2026-08,2026-08-31,rtt_median_wait_weeks,12.5,weeks,NHS England
 England,ENG,2026-09,2026-09-30,rtt_median_wait_weeks,12.5,weeks,NHS England
+England,ENG,2026-10,2026-10-31,rtt_median_wait_weeks,12.5,weeks,NHS England
 Wales,WAL,2011-09,2011-09-30,rtt_median_wait_weeks,8.7,weeks,StatsWales (Welsh Government)
 Wales,WAL,2011-10,2011-10-31,rtt_median_wait_weeks,8.3,weeks,StatsWales (Welsh Government)
 Wales,WAL,2011-11,2011-11-30,rtt_median_wait_weeks,8.2,weeks,StatsWales (Welsh Government)
@@ -3108,6 +3112,7 @@ England,ENG,2026-06,2026-06-30,rtt_waiting_list_total,7147562.0,pathways / waits
 England,ENG,2026-07,2026-07-31,rtt_waiting_list_total,7131685.0,pathways / waits,NHS England
 England,ENG,2026-08,2026-08-31,rtt_waiting_list_total,7158164.0,pathways / waits,NHS England
 England,ENG,2026-09,2026-09-30,rtt_waiting_list_total,7074324.0,pathways / waits,NHS England
+England,ENG,2026-10,2026-10-31,rtt_waiting_list_total,7080417.0,pathways / waits,NHS England
 Northern Ireland,NIR,2008-Q2,2008-06-30,rtt_waiting_list_total,77091.0,pathways / waits,Department of Health (NI)
 Northern Ireland,NIR,2008-Q3,2008-09-30,rtt_waiting_list_total,73910.0,pathways / waits,Department of Health (NI)
 Northern Ireland,NIR,2008-Q4,2008-12-31,rtt_waiting_list_total,68734.0,pathways / waits,Department of Health (NI)
