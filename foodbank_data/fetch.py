@@ -5,6 +5,8 @@ from __future__ import annotations
 from collections.abc import Callable
 from pathlib import Path
 import re
+import zipfile
+import io
 from urllib.parse import urljoin, urlsplit
 
 from bs4 import BeautifulSoup
@@ -51,12 +53,18 @@ def download(
     *,
     get_bytes: GetBytes = http_get,
 ) -> Path:
-    """Download one XLSX atomically; ``get_bytes`` keeps tests offline."""
+    """Download one official OOXML workbook atomically; ``get_bytes`` keeps tests offline."""
     destination = source.path(Path(raw_dir))
     destination.parent.mkdir(parents=True, exist_ok=True)
     payload = get_bytes(source.url)
-    if not payload.startswith(b"PK"):
-        raise ValueError(f"{source.url} did not return an XLSX file")
+    expected = "pptx" if source.key == "fiscal_history" else "xlsx"
+    if not payload.startswith(b"PK") or not zipfile.is_zipfile(io.BytesIO(payload)):
+        raise ValueError(f"{source.url} did not return an {expected.upper()} file")
+    with zipfile.ZipFile(io.BytesIO(payload)) as archive:
+        names = set(archive.namelist())
+    required = "ppt/presentation.xml" if expected == "pptx" else "xl/workbook.xml"
+    if required not in names:
+        raise ValueError(f"{source.url} did not return an {expected.upper()} file")
     partial = destination.with_suffix(destination.suffix + ".part")
     partial.write_bytes(payload)
     partial.replace(destination)

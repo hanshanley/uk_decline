@@ -433,6 +433,35 @@ def test_oecd_median_income_rejects_incomplete_or_incompatible_inputs():
             oecd_income.build_rows(_income_csv(income), _income_csv(ppps), 2019, 2020, ["GBR", "FRA"])
 
 
+def test_oecd_median_income_skips_unpublished_current_ppp_year():
+    from europe_data import oecd_income
+
+    income, ppps = _oecd_income_tables()
+    income = [{
+        **income[0],
+        "REF_AREA": "DEU",
+        "TIME_PERIOD": "2024",
+        "CURRENCY": "EUR",
+    }]
+    ppps = [{
+        "REF_AREA": "DEU", "TIME_PERIOD": "2023", "OBS_VALUE": "0.7",
+        "OBS_STATUS": "A", "UNIT_MULT": "0", "CURRENCY": "EUR",
+        "FREQ": "A", "SECTOR": "S1", "COUNTERPART_SECTOR": "S1",
+        "TRANSACTION": "PPP_P31S14", "INSTR_ASSET": "F21", "ACTIVITY": "_Z",
+        "EXPENDITURE": "_Z", "UNIT_MEASURE": "XDC_USD",
+        "PRICE_BASE": "_Z", "TRANSFORMATION": "N",
+        "TABLE_IDENTIFIER": "T001",
+    }]
+    rows = oecd_income.build_rows(
+        _income_csv(income),
+        _income_csv(ppps),
+        2024,
+        2024,
+        ["DEU"],
+    )
+    assert not any(row["iso3"] == "DEU" and row["year"] == 2024 for row in rows)
+
+
 def test_oecd_income_chart_has_recent_annual_observations_without_bridging_definition_breaks(
     monkeypatch, tmp_path,
 ):

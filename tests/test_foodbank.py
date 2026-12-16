@@ -80,6 +80,31 @@ def test_calendar_release_discovery_and_parsing_preserve_the_new_source():
         fetch.discover_calendar_source(get_bytes=lambda _: b"<p>Publisher layout changed</p>")
 
 
+def test_download_rejects_wrong_ooxml_type_and_accepts_official_pptx(tmp_path):
+    import zipfile
+
+    pptx = io.BytesIO()
+    with zipfile.ZipFile(pptx, "w") as archive:
+        archive.writestr("ppt/presentation.xml", "<presentation/>")
+    pptx_payload = pptx.getvalue()
+    path = fetch.download(
+        FISCAL_SLIDES_SOURCE,
+        tmp_path,
+        get_bytes=lambda _: pptx_payload,
+    )
+    assert path.read_bytes() == pptx_payload
+
+    wrong = io.BytesIO()
+    with zipfile.ZipFile(wrong, "w") as archive:
+        archive.writestr("ppt/presentation.xml", "<presentation/>")
+    with pytest.raises(ValueError, match="did not return an XLSX"):
+        fetch.download(
+            CALENDAR_SOURCE,
+            tmp_path,
+            get_bytes=lambda _: wrong.getvalue(),
+        )
+
+
 def test_parse_midyear_synthetic_workbook() -> None:
     payload = _workbook_bytes(
         [
@@ -246,6 +271,7 @@ def test_download_is_offline_testable() -> None:
     fake_xlsx = io.BytesIO()
     with zipfile.ZipFile(fake_xlsx, "w") as archive:
         archive.writestr("[Content_Types].xml", "<Types/>")
+        archive.writestr("xl/workbook.xml", "<workbook/>")
     source = Source("test", "https://example.invalid/test.xlsx", ".food_bank_test.xlsx", "")
     destination = source.path(OUTPUT_DIR)
     try:

@@ -86,7 +86,12 @@ def build_rows(
         if definition == "D_PREV" and year >= current_start.get(country, end + 1):
             continue
         factor = factors.get((country, year))
-        if factor is None or factor["CURRENCY"] != row["CURRENCY"]:
+        if factor is None:
+            # OECD income observations can precede the corresponding
+            # consumption-PPP release.  Do not bridge that gap with a
+            # same-country factor from another year or publish it as 2024.
+            continue
+        if factor["CURRENCY"] != row["CURRENCY"]:
             raise ValueError(f"Missing or currency-mismatched consumption PPP: {country} {year}")
         income, ppp = _value(row), _value(factor)
         rows.append({
