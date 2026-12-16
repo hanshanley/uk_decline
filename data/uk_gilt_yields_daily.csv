@@ -6808,3 +6808,5 @@ date,country,metric,value,unit,source,series_id
 2026-12-08,United Kingdom,uk_gilt_yield_10y_daily,5.0882,percent per annum,"Bank of England, daily 10-year nominal par gilt yield",IUDMNPY
 2026-12-09,United Kingdom,uk_gilt_yield_10y_daily,5.092,percent per annum,"Bank of England, daily 10-year nominal par gilt yield",IUDMNPY
 2026-12-10,United Kingdom,uk_gilt_yield_10y_daily,5.0741,percent per annum,"Bank of England, daily 10-year nominal par gilt yield",IUDMNPY
+2026-12-11,United Kingdom,uk_gilt_yield_10y_daily,4.9878,percent per annum,"Bank of England, daily 10-year nominal par gilt yield",IUDMNPY
+2026-12-14,United Kingdom,uk_gilt_yield_10y_daily,4.9753,percent per annum,"Bank of England, daily 10-year nominal par gilt yield",IUDMNPY
