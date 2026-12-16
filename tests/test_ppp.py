@@ -441,7 +441,7 @@ def test_worldbank_paging_is_bounded() -> None:
     assert worldbank.MAX_PAGES > 0
     calls = {"n": 0}
 
-    def _hostile(url, params=None, timeout=60):
+    def _hostile(url, params=None, **kwargs):
         calls["n"] += 1
         return [{"pages": 10**9}, [{"countryiso3code": "GBR", "date": "2020", "value": 1.0}]]
 
@@ -450,15 +450,15 @@ def test_worldbank_paging_is_bounded() -> None:
     original = wb.get_json
     wb.get_json = _hostile
     try:
-        rows = list(wb._fetch_indicator("PA.NUS.PPP", ["GBR"], 2020, 2020))
+        with pytest.raises(ValueError, match="Invalid World Bank page count"):
+            list(wb._fetch_indicator("PA.NUS.PPP", ["GBR"], 2020, 2020))
     finally:
         wb.get_json = original
-    assert calls["n"] == worldbank.MAX_PAGES
-    assert len(rows) == worldbank.MAX_PAGES
+    assert calls["n"] == 1
 
 
 def test_worldbank_paging_stops_on_a_malformed_page_count() -> None:
-    def _malformed(url, params=None, timeout=60):
+    def _malformed(url, params=None, **kwargs):
         return [{"pages": "not-a-number"},
                 [{"countryiso3code": "GBR", "date": "2020", "value": 1.0}]]
 
@@ -467,10 +467,10 @@ def test_worldbank_paging_stops_on_a_malformed_page_count() -> None:
     original = wb.get_json
     wb.get_json = _malformed
     try:
-        rows = list(wb._fetch_indicator("PA.NUS.PPP", ["GBR"], 2020, 2020))
+        with pytest.raises(ValueError):
+            list(wb._fetch_indicator("PA.NUS.PPP", ["GBR"], 2020, 2020))
     finally:
         wb.get_json = original
-    assert len(rows) == 1  # the one good page, then a clean stop
     assert set(worldbank.CONVERSION_INDICATORS) == {"PA.NUS.PPP", "PA.NUS.FCRF"}
     assert "NY.GDP.PCAP.PP.KD" in worldbank.GDP_INDICATORS
     assert worldbank.PPP_FIRST_YEAR == 1990

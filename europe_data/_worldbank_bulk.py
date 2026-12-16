@@ -32,10 +32,14 @@ def required_indicators():
     from trade_data.worldbank import INDICATOR as TRADE
     from trust_data.worldbank import INDICATORS as WGI
     from investment_data.sources import MILITARY_INDICATOR
+    from crime_data.homicide import INDICATOR as HOMICIDE
+    from uk_migration.sources.worldbank import INDICATORS as MIGRATION
+    from ppp_data.worldbank import GDP_INDICATORS, CONVERSION_INDICATORS
 
     return {
         2: set(GDP) | set(BY_INDICATOR) | {CPI_INDICATOR, TRADE, MILITARY_INDICATOR}
-           | {indicator for indicator, _ in BROAD_INDICATORS.values()},
+           | {indicator for indicator, _ in BROAD_INDICATORS.values()}
+           | {HOMICIDE} | set(MIGRATION) | set(GDP_INDICATORS) | set(CONVERSION_INDICATORS),
         3: set(WGI),
     }
 

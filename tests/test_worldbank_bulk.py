@@ -155,6 +155,8 @@ def test_bulk_cache_is_deleted_after_success_and_next_refresh_downloads_again(mo
 
 @pytest.mark.parametrize("selection, expected", [
     ([], [2, 3]), (["--only", "investment-funding"], [2]),
+    (["--only", "crime"], [2]), (["--only", "migration"], [2]),
+    (["--only", "tuition"], [2]), (["--only", "purchasing-power"], [2]),
 ])
 def test_refresh_entrypoint_prepares_live_databases_before_sources(monkeypatch, selection, expected):
     from contextlib import contextmanager
@@ -172,6 +174,54 @@ def test_refresh_entrypoint_prepares_live_databases_before_sources(monkeypatch, 
     monkeypatch.setattr("sys.argv", ["refresh_data.py", "--check-all", *selection])
     refresh_data.main()
     assert events == [("prepare", expected), ("refresh",), ("cleanup",)]
+
+
+@pytest.mark.parametrize("consumer, indicator", [
+    ("crime", "VC.IHR.PSRC.P5"),
+    ("migration", "SM.POP.TOTL"),
+    ("tuition", "PA.NUS.FCRF"),
+    ("ppp", "NY.GDP.PCAP.PP.KD"),
+])
+def test_remaining_wdi_consumers_use_fresh_bulk_during_api_outage(
+    monkeypatch, consumer, indicator,
+):
+    from crime_data import homicide
+    from uk_migration.sources import worldbank as migration
+    from tuition import rates
+    from ppp_data import worldbank as ppp
+
+    required = bulk.required_indicators()
+    assert {homicide.INDICATOR, *migration.INDICATORS,
+            *ppp.GDP_INDICATORS, *ppp.CONVERSION_INDICATORS}.issubset(required[2])
+    data = io.StringIO()
+    writer = csv.DictWriter(data, fieldnames=[*bulk.FIELDS, str(YEAR - 1), str(YEAR)])
+    writer.writeheader()
+    writer.writerow({
+        "Country Name": "United Kingdom", "Country Code": "GBR",
+        "Indicator Name": indicator, "Indicator Code": indicator,
+        str(YEAR - 1): "", str(YEAR): "43",
+    })
+    content = io.BytesIO()
+    with ZipFile(content, "w") as zipped:
+        zipped.writestr(bulk.ARCHIVES[2][1], data.getvalue())
+    monkeypatch.setattr(bulk, "required_indicators", lambda: {2: {indicator}})
+    monkeypatch.setattr(bulk, "get_bytes", lambda *a, **k: content.getvalue())
+    client = Mock()
+    client.get.side_effect = AssertionError("API unavailable; use fresh bulk")
+    monkeypatch.setattr(_http, "session", lambda: client)
+    with bulk.fresh_bulk([2]):
+        if consumer == "crime":
+            rows = homicide.build_rows(YEAR - 1, YEAR, iso3s=["GBR"])
+        elif consumer == "migration":
+            rows = migration._fetch_indicator(indicator, YEAR - 1, YEAR)
+        elif consumer == "tuition":
+            assert rates.fetch_series(indicator, ["GBR"], YEAR - 1, YEAR) == {"GBR": {YEAR: 43}}
+            rows = None
+        else:
+            rows = list(ppp._fetch_indicator(indicator, ["GBR"], YEAR - 1, YEAR))
+    if rows is not None:
+        assert len(rows) == 1 and rows[0]["value"] == 43
+    client.get.assert_not_called()
 
 
 def test_military_expenditure_uses_fresh_archive_when_api_is_unavailable(monkeypatch):

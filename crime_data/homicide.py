@@ -13,6 +13,7 @@ import datetime as _dt
 from typing import Iterable, Iterator
 
 from europe_data._http import get_json
+from europe_data._worldbank import observations
 
 from . import countries
 
@@ -24,37 +25,25 @@ SOURCE = "UN Office on Drugs and Crime (UNODC) via World Bank WDI"
 
 
 def _fetch(codes: list[str], start: int, end: int, timeout: int = 60) -> Iterator[dict]:
-    joined = ";".join(codes)
-    page = 1
-    while True:
-        payload = get_json(
-            f"{BASE}/country/{joined}/indicator/{INDICATOR}",
-            params={"format": "json", "per_page": 1000,
-                    "date": f"{start}:{end}", "page": page},
-            timeout=timeout,
-        )
-        if not isinstance(payload, list) or len(payload) < 2 or payload[1] is None:
-            return
-        meta, rows = payload[0], payload[1]
-        for row in rows:
-            value = row.get("value")
-            if value is None:
-                continue
-            iso3 = row.get("countryiso3code") or ""
-            if iso3 not in countries.BY_ISO3:
-                continue
-            yield {
-                "iso3": iso3,
-                "country": countries.name_for_iso3(iso3),
-                "year": int(row["date"]),
-                "metric": METRIC,
-                "value": float(value),
-                "unit": UNIT,
-                "source": SOURCE,
-            }
-        if page >= int(meta.get("pages", 1)):
-            return
-        page += 1
+    def download(url, **options):
+        return get_json(url, timeout=timeout, **options)
+
+    for row in observations(INDICATOR, codes, start, end, download=download):
+        value = row.get("value")
+        if value is None:
+            continue
+        iso3 = row.get("countryiso3code") or ""
+        if iso3 not in countries.BY_ISO3:
+            continue
+        yield {
+            "iso3": iso3,
+            "country": countries.name_for_iso3(iso3),
+            "year": int(row["date"]),
+            "metric": METRIC,
+            "value": float(value),
+            "unit": UNIT,
+            "source": SOURCE,
+        }
 
 
 def build_rows(

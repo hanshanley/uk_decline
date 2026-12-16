@@ -13,6 +13,7 @@ from __future__ import annotations
 from datetime import datetime
 
 from europe_data._http import get_json
+from europe_data._worldbank import observations
 
 from .. import schema
 
@@ -32,39 +33,23 @@ INDICATORS: dict[str, tuple[str, str, str, str, str]] = {
 def _fetch_indicator(indicator: str, start: int, end: int) -> list[dict]:
     metric, category, unit, legality, flow_type = INDICATORS[indicator]
     out: list[dict] = []
-    page = 1
-    while True:
-        payload = get_json(
-            f"{BASE}/country/GBR/indicator/{indicator}",
-            params={
-                "format": "json",
-                "per_page": 1000,
-                "date": f"{start}:{end}",
-                "page": page,
-            },
-        )
-        if not isinstance(payload, list) or len(payload) < 2 or payload[1] is None:
-            raise RuntimeError(f"malformed World Bank response for {indicator}, page {page}")
-        meta, data = payload[0], payload[1]
-        for record in data:
-            value = record.get("value")
-            if value is None:
-                continue
-            out.append(
-                schema.row(
-                    period=int(record["date"]),
-                    metric=metric,
-                    value=float(value),
-                    unit=unit,
-                    legality=legality,
-                    flow_type=flow_type,
-                    source=SOURCE,
-                    category=category,
-                )
+    for record in observations(indicator, ["GBR"], start, end, download=get_json):
+        value = record.get("value")
+        if value is None:
+            continue
+        out.append(
+            schema.row(
+                period=int(record["date"]),
+                metric=metric,
+                value=float(value),
+                unit=unit,
+                legality=legality,
+                flow_type=flow_type,
+                source=SOURCE,
+                category=category,
             )
-        if page >= int(meta.get("pages", 1)):
-            return out
-        page += 1
+        )
+    return out
 
 
 def fetch(start: int = 1960, end: int | None = None) -> list[dict]:

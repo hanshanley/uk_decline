@@ -109,6 +109,11 @@ and military expenditure retain their existing definitions, countries and years.
 country profiles, duplicate records or nonfinite values reject the bulk query;
 an unavailable or invalid archive tries the live API, never saved observations.
 
+Homicide comparisons, migration background series, tuition FX/CPI and purchasing-power
+comparisons also use this fresh WDI archive. Their API path shares complete-page
+validation and bounded country/year partition recovery; malformed pagination fails
+before any partial indicator is returned. PIP survey incomes use their separate API.
+
 If PIP's country-list or targeted survey endpoint exhausts transient-error retries,
 income refreshes request fresh all-country PIP surveys and filter locally. Both
 paths retain the 2021 PPP vintage, national observed surveys and original welfare

@@ -17,6 +17,7 @@ import os
 from typing import Iterable, Optional
 
 from europe_data._http import get_json
+from europe_data._worldbank import observations
 
 from . import config
 
@@ -29,15 +30,8 @@ def _fallback_record(country: config.Country) -> dict:
 
 def _fetch_series(indicator: str, iso3s: list[str], start: int, end: int) -> dict[str, dict[int, float]]:
     """Return ``{iso3: {year: value}}`` for every non-null observation in the range."""
-    codes = ";".join(iso3s)
-    payload = get_json(
-        f"{config.WORLD_BANK_BASE}/country/{codes}/indicator/{indicator}",
-        params={"format": "json", "per_page": 20000, "date": f"{start}:{end}"},
-    )
     out: dict[str, dict[int, float]] = {}
-    if not isinstance(payload, list) or len(payload) < 2 or payload[1] is None:
-        return out
-    for row in payload[1]:
+    for row in observations(indicator, iso3s, start, end, download=get_json):
         value = row.get("value")
         iso3 = row.get("countryiso3code")
         if value is None or not iso3:

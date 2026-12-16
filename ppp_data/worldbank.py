@@ -26,6 +26,7 @@ from typing import Iterable, Iterator
 
 from europe_data import worldbank as _europe_worldbank
 from europe_data._http import get_json
+from europe_data._worldbank import MAX_PAGES, observations
 
 from . import metrics, peers
 
@@ -50,10 +51,6 @@ CONVERSION_INDICATORS: tuple[str, ...] = (
 # the Maddison Project Database, which sits on a different benchmark and gets its own chart.
 PPP_FIRST_YEAR = 1990
 
-# A hard ceiling on the paging loop. At 1,000 rows a page the real requests need one or two
-# pages; this only bounds a degenerate response that keeps advertising more.
-MAX_PAGES = 50
-
 SOURCE = "World Bank WDI"
 REAL_USD_SOURCE = "World Bank WDI (NY.GDP.PCAP.CD deflated by US CPI, FP.CPI.TOTL)"
 DERIVED_PLI_SOURCE = "Derived: World Bank WDI NY.GDP.PCAP.CD / NY.GDP.PCAP.PP.CD"
@@ -61,41 +58,16 @@ DERIVED_PLI_DIRECT_SOURCE = "Derived: World Bank WDI PA.NUS.PPP / PA.NUS.FCRF"
 
 
 def _fetch_indicator(indicator: str, iso3s: list[str], start: int, end: int) -> Iterator[dict]:
-    """Yield tidy rows for one indicator, following the API's paging.
-
-    The page count comes from the remote payload, so it is treated as untrusted: the loop
-    stops on a malformed header, on a page that yields no rows, and at a hard ceiling, so a
-    degenerate upstream response cannot drive unbounded requests.
-    """
+    """Yield one complete indicator from fresh WDI bulk data or bounded live queries."""
     metric_id = metrics.BY_INDICATOR[indicator]
-    codes = ";".join(iso3s)
-    page = 1
-    while page <= MAX_PAGES:
-        payload = get_json(
-            f"{BASE}/country/{codes}/indicator/{indicator}",
-            params={"format": "json", "per_page": 1000,
-                    "date": f"{start}:{end}", "page": page},
+    for row in observations(indicator, iso3s, start, end, download=get_json):
+        value = row.get("value")
+        iso3 = row.get("countryiso3code") or ""
+        if value is None or not iso3:
+            continue
+        yield metrics.make_row(
+            iso3, peers.name_for(iso3), int(row["date"]), metric_id, float(value)
         )
-        if not isinstance(payload, list) or len(payload) < 2 or payload[1] is None:
-            return
-        meta, rows = payload[0], payload[1]
-        if not rows:
-            return
-        for row in rows:
-            value = row.get("value")
-            iso3 = row.get("countryiso3code") or ""
-            if value is None or not iso3:
-                continue
-            yield metrics.make_row(
-                iso3, peers.name_for(iso3), int(row["date"]), metric_id, float(value)
-            )
-        try:
-            pages = int(meta.get("pages", 1)) if isinstance(meta, dict) else 1
-        except (TypeError, ValueError):
-            return  # a malformed page count: stop rather than loop on a bad response
-        if page >= pages:
-            return
-        page += 1
 
 
 def derive_price_level_index(rows: Iterable[dict]) -> list[dict]:

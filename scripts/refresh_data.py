@@ -196,7 +196,8 @@ def main() -> None:
 
     selected = set(STEPS if args.only is None else args.only)
     sources = []
-    if selected & {"gdp-income", "markets", "trade", "ageing", "investment-funding"}:
+    if selected & {"gdp-income", "markets", "trade", "ageing", "investment-funding",
+                   "crime", "migration", "tuition", "purchasing-power"}:
         sources.append(2)
     if "trust" in selected:
         sources.append(3)
