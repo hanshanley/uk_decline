@@ -9,8 +9,10 @@ from pathlib import Path
 
 import pandas as pd
 import pytest
+import requests
 from matplotlib.backends.backend_agg import FigureCanvasAgg
 from matplotlib.text import Text
+from unittest.mock import Mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
@@ -103,6 +105,28 @@ def test_download_rejects_wrong_ooxml_type_and_accepts_official_pptx(tmp_path):
             tmp_path,
             get_bytes=lambda _: wrong.getvalue(),
         )
+
+
+def test_refresh_retains_existing_fiscal_archive_when_fresh_slide_download_fails(tmp_path):
+    existing = FISCAL_SLIDES_SOURCE.path(tmp_path)
+    existing.parent.mkdir(parents=True, exist_ok=True)
+    existing.write_bytes(b"existing-pptx")
+    calendar_payload = _workbook_bytes([(2026, (90, 60, 150, 4))])
+    midyear_payload = _workbook_bytes([("1 April - 30 September 2024", (102, 68, 170, 4))])
+
+    def get_bytes(url):
+        if url == FISCAL_SLIDES_SOURCE.url:
+            raise requests.HTTPError("403", response=Mock(status_code=403))
+        if "eys_" in url:
+            return calendar_payload
+        return midyear_payload
+
+    paths = fetch.refresh(
+        tmp_path,
+        calendar_source=CALENDAR_SOURCE,
+        get_bytes=get_bytes,
+    )
+    assert existing in paths
 
 
 def test_parse_midyear_synthetic_workbook() -> None:

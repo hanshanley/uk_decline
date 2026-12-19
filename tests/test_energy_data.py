@@ -269,6 +269,30 @@ def test_eia_api_fallback_parses_the_same_official_annual_series():
     ) == {2025: 17.3, 2024: 16.48}
 
 
+def test_eia_workbook_fallback_parses_official_annual_sheet():
+    import io
+
+    _, code, unit, description = sources.EIA["electricity"]
+    frame = pd.DataFrame([
+        ["Table", "Annual Average", "description"],
+        [None, None, unit],
+    ])
+    output = io.BytesIO()
+    with pd.ExcelWriter(output, engine="openpyxl") as writer:
+        annual = pd.DataFrame([
+            [None, None, None],
+            [None, "Annual Average", description],
+            [None, None, unit],
+            [2024, None, 16.48],
+            [2025, None, 17.3],
+        ])
+        annual.to_excel(writer, sheet_name="Annual Data", header=False, index=False)
+    output.seek(0)
+    assert sources.parse_eia_workbook(
+        output.read(), code, unit, description, start=2024, end=2025,
+    ) == {2024: 16.48, 2025: 17.3}
+
+
 def heat_csv():
     return pd.DataFrame([
         dict(MSN="NGTXKUS", Year=str(year), Value=value,

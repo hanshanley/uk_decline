@@ -98,10 +98,22 @@ def refresh(
     raw_dir: Path = RAW_DIR, *, get_bytes: GetBytes = http_get,
     calendar_source: Source = CALENDAR_SOURCE,
 ) -> list[Path]:
-    return [
-        download(calendar_source if source.key == "calendar" else source, raw_dir, get_bytes=get_bytes)
-        for source in SOURCES
-    ]
+    downloaded = []
+    for source in SOURCES:
+        selected = calendar_source if source.key == "calendar" else source
+        try:
+            downloaded.append(download(selected, raw_dir, get_bytes=get_bytes))
+        except (ValueError, requests.HTTPError) as error:
+            existing = selected.path(Path(raw_dir))
+            if source.key != "fiscal_history" or not existing.exists():
+                raise
+            print(
+                f"[foodbank_data] retained existing fiscal slide archive "
+                f"{existing.name}; fresh download unavailable: {error}",
+                flush=True,
+            )
+            downloaded.append(existing)
+    return downloaded
 
 
 def ensure_sources(raw_dir: Path = RAW_DIR, *, calendar_source: Source = CALENDAR_SOURCE) -> list[Path]:
