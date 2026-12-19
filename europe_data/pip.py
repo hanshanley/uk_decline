@@ -60,8 +60,14 @@ def fetch(
     all_countries = False
     try:
         # A targeted query fails if even one requested country is absent from PIP.
-        valid = valid_country_codes()
-        iso3_list = [c for c in requested if c in valid]
+        try:
+            valid = valid_country_codes()
+            iso3_list = [c for c in requested if c in valid]
+        except requests.RequestException as error:
+            if not transient_error(error):
+                raise
+            print("[pip] country metadata unavailable; retrying targeted surveys", flush=True)
+            iso3_list = requested
         if not iso3_list:
             return []
         payload = get_json(BASE, params={**params, "country": ",".join(iso3_list)})

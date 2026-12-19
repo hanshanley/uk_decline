@@ -242,6 +242,33 @@ def test_eia_uses_published_annual_rate_not_mean_of_monthly_prices():
         sources.parse_eia(frame.to_csv(index=False), code, unit, description)
 
 
+def test_eia_api_fallback_parses_the_same_official_annual_series():
+    _, code, unit, description = sources.EIA["electricity"]
+    payload = {
+        "response": {
+            "data": [
+                {
+                    "period": "2025",
+                    "msn": code,
+                    "seriesDescription": f"{description} in {unit}",
+                    "value": "17.3",
+                    "unit": unit,
+                },
+                {
+                    "period": "2024",
+                    "msn": code,
+                    "seriesDescription": f"{description} in {unit}",
+                    "value": "16.48",
+                    "unit": unit,
+                },
+            ]
+        }
+    }
+    assert sources.parse_eia_api(
+        payload, code, unit, description, start=2024, end=2025,
+    ) == {2025: 17.3, 2024: 16.48}
+
+
 def heat_csv():
     return pd.DataFrame([
         dict(MSN="NGTXKUS", Year=str(year), Value=value,

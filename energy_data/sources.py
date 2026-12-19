@@ -8,6 +8,7 @@ import math
 import re
 
 import pandas as pd
+import requests
 
 from europe_data._http import get_bytes, get_json, get_text
 from uk_migration._govuk import govuk_attachment
@@ -19,6 +20,7 @@ EU_COLUMNS = {"UK": "GBR", "Germany": "DEU", "France": "FRA"}
 TABLES = {"electricity": "5.6", "gas": "5.10"}
 BANDS = {"electricity": "2,500-4,999 kWh/year", "gas": "5,557-55,556 kWh/year"}
 EIA_BASE = "https://www.eia.gov/totalenergy/data/browser/csv.php?tbl="
+EIA_API = "https://api.eia.gov/v2/total-energy/data/"
 EIA = {
     "electricity": (EIA_BASE + "T09.08", "ESRCUUS", "Cents per Kilowatthour,  Including Taxes",
                     "Average Price of Electricity to Ultimate Customers, Residential"),
@@ -139,6 +141,41 @@ def parse_eia(
         raise ValueError(f"Duplicate EIA annual energy observation: {series}")
     # EIA's month 13 is the published annual rate, not a mean of monthly unit prices.
     return {int(row.YYYYMM[:4]): _number(row.Value)[0] for row in annual.itertuples()}
+
+
+def parse_eia_api(
+    payload: dict, series: str, unit: str, description: str, *,
+    start: int = 2008, end: int | None = None,
+) -> dict[int, float]:
+    """Parse the official EIA v2 API fallback into the same annual series."""
+    if not isinstance(payload, dict):
+        raise ValueError("Unexpected EIA API response")
+    response = payload.get("response")
+    rows = response.get("data") if isinstance(response, dict) else None
+    if not isinstance(rows, list) or not rows:
+        raise ValueError("EIA API response contains no observations")
+    end_year = end or datetime.now(timezone.utc).year - 1
+    values = {}
+    for row in rows:
+        if not isinstance(row, dict):
+            raise ValueError("Unexpected EIA API row")
+        if row.get("msn") != series:
+            raise ValueError(f"Unexpected EIA API series: {series}")
+        if row.get("unit") != unit:
+            raise ValueError(f"Unexpected EIA API unit: {series}")
+        if row.get("seriesDescription") != f"{description} in {unit}":
+            raise ValueError(f"Unexpected EIA API description: {series}")
+        period = str(row.get("period", ""))
+        if not re.fullmatch(r"\d{4}", period):
+            raise ValueError(f"Unexpected EIA API period: {series}")
+        year = int(period)
+        if start <= year <= end_year:
+            if year in values:
+                raise ValueError(f"Duplicate EIA API annual observation: {series}")
+            values[year] = _number(row.get("value"))[0]
+    if not values:
+        raise ValueError(f"EIA API returned no annual observations: {series}")
+    return values
 
 
 def parse_fx(payload: list) -> dict[int, float]:
@@ -305,10 +342,32 @@ def fetch(*, previous=None, industrial: bool = False) -> pd.DataFrame:
         frames.append(parse_workbook(get_bytes(url, timeout=120), fuel, url, industrial=industrial))
     european = pd.concat(frames, ignore_index=True)
     start, end = int(european["year"].min()), int(european["year"].max())
-    prices = {
-        fuel: parse_eia(get_text(url, timeout=120), code, unit, description, start=start, end=end)
-        for fuel, (url, code, unit, description) in eia.items()
-    }
+    prices = {}
+    for fuel, (url, code, unit, description) in eia.items():
+        try:
+            prices[fuel] = parse_eia(
+                get_text(url, timeout=120), code, unit, description, start=start, end=end,
+            )
+        except requests.HTTPError as error:
+            response = error.response
+            if response is None or response.status_code not in (403, 404, 408, 429, 500, 502, 503, 504):
+                raise
+            payload = get_json(
+                EIA_API,
+                params={
+                    "api_key": "DEMO_KEY",
+                    "frequency": "annual",
+                    "data[0]": "value",
+                    "facets[msn][]": code,
+                    "start": str(start),
+                    "end": str(end),
+                },
+                timeout=120,
+                headers={"Accept": "*/*"},
+            )
+            prices[fuel] = parse_eia_api(
+                payload, code, unit, description, start=start, end=end,
+            )
     heat = (
         parse_heat(get_text(HEAT_URL, timeout=120, headers={"Accept": "*/*"}), start=start, end=end)
         if "gas" in tables else {}

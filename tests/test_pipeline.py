@@ -136,7 +136,7 @@ def test_pip_fresh_all_country_recovery_bypasses_failed_metadata_or_targeted_que
         rows = pip.fetch(2021, 2021, iso3s=["GBR", "USA", "XXX"])
         assert [(row["iso3"], row["value"]) for row in rows] == [("GBR", 50), ("USA", 70)]
         assert rows[0]["survey_comparability"] == 0
-        assert len(calls) == (2 if failed_stage == "metadata" else 3)
+        assert len(calls) == 3
 
 
 def test_pip_all_country_failure_propagates_and_permanent_errors_are_not_retried(monkeypatch):
@@ -145,7 +145,7 @@ def test_pip_all_country_failure_propagates_and_permanent_errors_are_not_retried
     import requests
     from europe_data import pip
 
-    for status, expected in ((502, 2), (400, 1)):
+    for status, expected in ((502, 3), (400, 1)):
         monkeypatch.setattr(pip, "_valid_codes", None)
         response = requests.Response()
         response.status_code = status
