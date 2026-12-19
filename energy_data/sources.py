@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 import io
 import math
 import re
+import zipfile
 
 import pandas as pd
 import requests
@@ -22,6 +23,7 @@ BANDS = {"electricity": "2,500-4,999 kWh/year", "gas": "5,557-55,556 kWh/year"}
 EIA_BASE = "https://www.eia.gov/totalenergy/data/browser/csv.php?tbl="
 EIA_API = "https://api.eia.gov/v2/total-energy/data/"
 EIA_XLS_BASE = "https://www.eia.gov/totalenergy/data/browser/xls.php?tbl="
+EIA_MER_ZIP = "https://www.eia.gov/totalenergy/data/monthly/Zip_Excel_Month_end/MER_Excel_Zip.zip"
 EIA = {
     "electricity": (EIA_BASE + "T09.08", "ESRCUUS", "Cents per Kilowatthour,  Including Taxes",
                     "Average Price of Electricity to Ultimate Customers, Residential"),
@@ -400,14 +402,20 @@ def fetch(*, previous=None, industrial: bool = False) -> pd.DataFrame:
             table = "T09.08" if fuel == "electricity" else "T09.10"
             xls_url = EIA_XLS_BASE + table
             try:
-                prices[fuel] = parse_eia_workbook(
-                    get_bytes(xls_url, timeout=120),
-                    code,
-                    unit,
-                    description,
-                    start=start,
-                    end=end,
-                )
+                mer_zip = get_bytes(EIA_MER_ZIP, timeout=120)
+                member = f"Table {table[:3].replace('T', '')}.{table[4:]}.xlsx"
+                with zipfile.ZipFile(io.BytesIO(mer_zip)) as archive:
+                    candidates = [name for name in archive.namelist() if name.lower() == member.lower()]
+                    if len(candidates) != 1:
+                        raise ValueError(f"EIA MER ZIP missing {member}")
+                    prices[fuel] = parse_eia_workbook(
+                        archive.read(candidates[0]),
+                        code,
+                        unit,
+                        description,
+                        start=start,
+                        end=end,
+                    )
             except requests.HTTPError:
                 payload = get_json(
                     EIA_API,

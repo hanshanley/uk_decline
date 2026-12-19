@@ -41,8 +41,12 @@ DAILY_URL = (
 
 
 def parse_daily_yields(text: str) -> pd.DataFrame:
-    reader = csv.DictReader(io.StringIO(text))
-    if reader.fieldnames != ["DATE", DAILY_SERIES]:
+    reader = csv.DictReader(io.StringIO(text.lstrip("\ufeff")))
+    fields = [
+        str(field).lstrip("\ufeff").strip() if field is not None else ""
+        for field in (reader.fieldnames or [])
+    ]
+    if fields != ["DATE", DAILY_SERIES]:
         raise ValueError("Unexpected Bank of England daily 10-year par-yield columns")
     rows = []
     seen = set()

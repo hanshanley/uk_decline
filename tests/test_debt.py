@@ -74,6 +74,13 @@ def test_daily_yield_parser_preserves_observation_dates_and_missing_days():
     assert frame["value"].tolist() == [-0.5, 0]
 
 
+def test_daily_yield_parser_accepts_bom_prefixed_header():
+    frame = sources.parse_daily_yields(
+        "\ufeffDATE,IUDMNPY\n04 Jan 2000,4.5\n"
+    )
+    assert frame["date"].tolist() == ["2000-01-04"]
+
+
 @pytest.mark.parametrize("text", [
     "DATE,OTHER\n04 Jan 2000,4.5\n",
     "DATE,IUDMNPY\n04 Jan 2000,4.5\n04 Jan 2000,4.6\n",
