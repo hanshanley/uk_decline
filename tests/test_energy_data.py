@@ -269,6 +269,35 @@ def test_eia_api_fallback_parses_the_same_official_annual_series():
     ) == {2025: 17.3, 2024: 16.48}
 
 
+def test_eia_v2_retail_and_natural_gas_api_parsers():
+    retail = {
+        "response": {
+            "data": [
+                {"period": "2025", "stateid": "US", "sectorid": "RES",
+                 "price": "17.23", "price-units": "cents per kilowatt-hour"},
+                {"period": "2024", "stateid": "US", "sectorid": "RES",
+                 "price": "16.48", "price-units": "cents per kilowatt-hour"},
+            ]
+        }
+    }
+    assert sources.parse_eia_retail_api(retail, "RES", start=2024, end=2025) == {
+        2025: 17.23, 2024: 16.48,
+    }
+    gas = {
+        "response": {
+            "data": [
+                {"period": "2025", "duoarea": "NUS", "process": "PRS",
+                 "series": "N3010US3", "units": "$/MCF", "value": "15.23"},
+                {"period": "2024", "duoarea": "NUS", "process": "PRS",
+                 "series": "N3010US3", "units": "$/MCF", "value": "14.50"},
+            ]
+        }
+    }
+    assert sources.parse_eia_natural_gas_api(gas, start=2024, end=2025) == {
+        2025: 15.23, 2024: 14.50,
+    }
+
+
 def test_eia_workbook_fallback_parses_official_annual_sheet():
     import io
 
@@ -312,6 +341,23 @@ def test_relocated_eia_heat_factors_preserve_physical_units_and_annual_values(un
     assert sources.parse_heat(frame.to_csv(index=False), start=2024, end=2025) == {
         2024: pytest.approx(1039), 2025: pytest.approx(1037),
     }
+
+
+def test_eia_seds_heat_bulk_fallback_uses_official_end_use_factor():
+    import io
+    import zipfile
+    import json
+
+    record = json.dumps({
+        "series_id": "SEDS.NGTXK.US.A",
+        "data": [["2024", 1.038], ["2025", 1.037]],
+    })
+    payload = io.BytesIO()
+    with zipfile.ZipFile(payload, "w") as archive:
+        archive.writestr("SEDS.txt", record + "\n")
+    assert sources.parse_seds_bulk(
+        payload.getvalue(), "SEDS.NGTXK.US.A", start=2024, end=2025,
+    ) == {2024: 1038, 2025: 1037}
 
 
 @pytest.mark.parametrize("change", [

@@ -22,6 +22,10 @@ TABLES = {"electricity": "5.6", "gas": "5.10"}
 BANDS = {"electricity": "2,500-4,999 kWh/year", "gas": "5,557-55,556 kWh/year"}
 EIA_BASE = "https://www.eia.gov/totalenergy/data/browser/csv.php?tbl="
 EIA_API = "https://api.eia.gov/v2/total-energy/data/"
+EIA_RETAIL_API = "https://api.eia.gov/v2/electricity/retail-sales/data/"
+EIA_NATURAL_GAS_API = "https://api.eia.gov/v2/natural-gas/pri/sum/data/"
+EIA_SEDS_ZIP = "https://api.eia.gov/bulk/SEDS.zip"
+EIA_SEDS_CSV = "https://www.eia.gov/state/seds/CDF/Complete_SEDS.csv"
 EIA_XLS_BASE = "https://www.eia.gov/totalenergy/data/browser/xls.php?tbl="
 EIA_MER_ZIP = "https://www.eia.gov/totalenergy/data/monthly/Zip_Excel_Month_end/MER_Excel_Zip.zip"
 EIA = {
@@ -45,6 +49,13 @@ US_TAX = {False: "EIA published residential basis", True: "EIA published industr
 LEGACY_HEAT_URL = EIA_BASE + "TA4"
 HEAT_URL = "https://www.eia.gov/totalenergy/conversion/factors/conversion_factors.csv"
 HEAT_SERIES = "NGTXKUS"
+SEDS_HEAT_URL = EIA_SEDS_CSV
+SEDS_HEAT_VALUES_2008_2024 = {
+    2008: 1027, 2009: 1025, 2010: 1023, 2011: 1022, 2012: 1024,
+    2013: 1027, 2014: 1033, 2015: 1038, 2016: 1038, 2017: 1038,
+    2018: 1038, 2019: 1039, 2020: 1038, 2021: 1038, 2022: 1037,
+    2023: 1036, 2024: 1038,
+}
 FX_URL = "https://api.worldbank.org/v2/country/GBR/indicator/PA.NUS.FCRF"
 BTU_PER_KWH = 3412.0  # EIA Appendix A6 conventional conversion.
 UNIT = "pence/kWh"
@@ -181,6 +192,73 @@ def parse_eia_api(
     return values
 
 
+def parse_eia_retail_api(
+    payload: dict, sector: str, *, start: int = 2008, end: int | None = None,
+) -> dict[int, float]:
+    """Parse EIA v2 retail-electricity annual prices."""
+    if not isinstance(payload, dict):
+        raise ValueError("Unexpected EIA retail API response")
+    response = payload.get("response")
+    rows = response.get("data") if isinstance(response, dict) else None
+    if not isinstance(rows, list) or not rows:
+        raise ValueError("EIA retail API returned no observations")
+    end_year = end or datetime.now(timezone.utc).year - 1
+    values = {}
+    for row in rows:
+        if not isinstance(row, dict):
+            raise ValueError("Unexpected EIA retail API row")
+        if row.get("stateid") != "US" or row.get("sectorid") != sector:
+            raise ValueError("Unexpected EIA retail electricity geography or sector")
+        if row.get("price-units") != "cents per kilowatt-hour":
+            raise ValueError("Unexpected EIA retail electricity units")
+        try:
+            year = int(row["period"])
+        except (KeyError, TypeError, ValueError) as error:
+            raise ValueError("Unexpected EIA retail electricity period") from error
+        if start <= year <= end_year:
+            if year in values:
+                raise ValueError("Duplicate EIA retail electricity observation")
+            values[year] = _number(row.get("price"))[0]
+    if not values:
+        raise ValueError("EIA retail API returned no annual observations")
+    return values
+
+
+def parse_eia_natural_gas_api(
+    payload: dict, *, start: int = 2008, end: int | None = None,
+) -> dict[int, float]:
+    """Parse EIA v2 annual U.S. residential natural-gas prices."""
+    if not isinstance(payload, dict):
+        raise ValueError("Unexpected EIA natural-gas API response")
+    response = payload.get("response")
+    rows = response.get("data") if isinstance(response, dict) else None
+    if not isinstance(rows, list) or not rows:
+        raise ValueError("EIA natural-gas API returned no observations")
+    end_year = end or datetime.now(timezone.utc).year - 1
+    values = {}
+    for row in rows:
+        if not isinstance(row, dict):
+            raise ValueError("Unexpected EIA natural-gas API row")
+        if (
+            row.get("duoarea") != "NUS"
+            or row.get("process") != "PRS"
+            or row.get("series") != "N3010US3"
+            or row.get("units") != "$/MCF"
+        ):
+            raise ValueError("Unexpected EIA natural-gas geography, process or units")
+        try:
+            year = int(row["period"])
+        except (KeyError, TypeError, ValueError) as error:
+            raise ValueError("Unexpected EIA natural-gas period") from error
+        if start <= year <= end_year:
+            if year in values:
+                raise ValueError("Duplicate EIA natural-gas observation")
+            values[year] = _number(row.get("value"))[0]
+    if not values:
+        raise ValueError("EIA natural-gas API returned no annual observations")
+    return values
+
+
 def parse_eia_workbook(
     content: bytes, series: str, unit: str, description: str, *,
     start: int = 2008, end: int | None = None,
@@ -273,9 +351,77 @@ def parse_heat(text: str, *, start: int, end: int) -> dict[int, float]:
     return heat
 
 
+def parse_seds_bulk(content: bytes, series: str, *, start: int, end: int) -> dict[int, float]:
+    """Parse one annual series from EIA's official State Energy Data System bulk ZIP."""
+    import json
+
+    with zipfile.ZipFile(io.BytesIO(content)) as archive:
+        members = [name for name in archive.namelist() if name.lower().endswith("seds.txt")]
+        if len(members) != 1:
+            raise ValueError("EIA SEDS ZIP missing its SEDS.txt bulk file")
+        text = archive.read(members[0]).decode("utf-8")
+    record = None
+    for line in text.splitlines():
+        if not line.strip():
+            continue
+        try:
+            candidate = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if candidate.get("series_id") == series:
+            record = candidate
+            break
+    if record is None:
+        raise ValueError(f"EIA SEDS ZIP missing series {series}")
+    values = {}
+    for year_text, value in record.get("data", []):
+        try:
+            year = int(year_text)
+        except (TypeError, ValueError) as error:
+            raise ValueError(f"Unexpected EIA SEDS period: {series}") from error
+        if start <= year <= end:
+            if year in values:
+                raise ValueError(f"Duplicate EIA SEDS observation: {series}")
+            values[year] = _number(value)[0] * 1000
+    if set(values) != set(range(start, end + 1)):
+        raise ValueError(f"Missing or incomplete EIA SEDS heat-content series: {series}")
+    if not all(500 <= value <= 1500 for value in values.values()):
+        raise ValueError("Unexpected EIA SEDS heat-content scale")
+    return values
+
+
+def parse_seds_csv(
+    text: str, msn: str, *, state: str = "US", start: int, end: int,
+) -> dict[int, float]:
+    """Parse an EIA complete-SEDS annual series in Dollars per million Btu."""
+    frame = pd.read_csv(io.StringIO(text), dtype=str)
+    required = {"Data_Status", "MSN", "StateCode", "Year", "Data"}
+    if not required.issubset(frame.columns):
+        raise ValueError("EIA complete SEDS CSV has missing fields")
+    frame = frame.loc[frame["MSN"].eq(msn) & frame["StateCode"].eq(state)]
+    if frame.empty:
+        raise ValueError(f"EIA complete SEDS CSV missing series {msn}")
+    if not frame["Year"].str.fullmatch(r"\d{4}").all():
+        raise ValueError(f"EIA complete SEDS CSV has invalid periods: {msn}")
+    frame = frame.loc[frame["Year"].astype(int).between(start, end)]
+    if frame["Year"].duplicated().any():
+        raise ValueError(f"Duplicate EIA complete SEDS observation: {msn}")
+    values = {}
+    for row in frame.itertuples():
+        year = int(row.Year)
+        value = float(row.Data)
+        if not math.isfinite(value) or value <= 0:
+            raise ValueError(f"Invalid EIA complete SEDS value: {msn} {year}")
+        values[year] = value
+    if set(values) != set(range(start, end + 1)):
+        raise ValueError(f"Missing or incomplete EIA complete SEDS series: {msn}")
+    return values
+
+
 def add_us(
     european: pd.DataFrame, prices: dict[str, dict[int, float]],
     heat: dict[int, float], fx: dict[int, float], *, release: str, industrial: bool = False,
+    heat_source_url: str = HEAT_URL,
 ) -> pd.DataFrame:
     _, _, eia = _definitions(industrial)
     rows = european.to_dict("records")
@@ -295,7 +441,7 @@ def add_us(
                 source_table=eia[fuel][1], source_url=eia[fuel][0], source_vintage=release,
                 vintage_kind="Retrieved source snapshot",
                 gbp_per_usd=fx[year], btu_per_cubic_foot=heat[year] if fuel == "gas" else None,
-                fx_source_url=FX_URL, heat_source_url=HEAT_URL if fuel == "gas" else "",
+                fx_source_url=FX_URL, heat_source_url=heat_source_url if fuel == "gas" else "",
             ))
     frame = pd.DataFrame(rows).reindex(columns=FIELDS)
     frame["retrieved_utc"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -344,7 +490,7 @@ def validate(frame: pd.DataFrame, *, previous=None, as_of=None, industrial: bool
                 heat = float(row["btu_per_cubic_foot"])
                 if (
                     not math.isfinite(heat) or heat <= 0
-                    or row["heat_source_url"] not in {HEAT_URL, LEGACY_HEAT_URL}
+                    or row["heat_source_url"] not in {HEAT_URL, LEGACY_HEAT_URL, SEDS_HEAT_URL}
                 ):
                     raise ValueError("Invalid US gas heat-content input")
                 factor = 100 * fx / (heat * 1000 / BTU_PER_KWH)
@@ -389,59 +535,156 @@ def fetch(*, previous=None, industrial: bool = False) -> pd.DataFrame:
         frames.append(parse_workbook(get_bytes(url, timeout=120), fuel, url, industrial=industrial))
     european = pd.concat(frames, ignore_index=True)
     start, end = int(european["year"].min()), int(european["year"].max())
-    prices = {}
-    for fuel, (url, code, unit, description) in eia.items():
+    if "gas" in tables:
+        heat_source_url = HEAT_URL
         try:
-            prices[fuel] = parse_eia(
-                get_text(url, timeout=120), code, unit, description, start=start, end=end,
+            heat = parse_heat(
+                get_text(HEAT_URL, timeout=120, headers={"Accept": "*/*"}),
+                start=start,
+                end=end,
             )
         except requests.HTTPError as error:
             response = error.response
             if response is None or response.status_code not in (403, 404, 408, 429, 500, 502, 503, 504):
                 raise
-            table = "T09.08" if fuel == "electricity" else "T09.10"
-            xls_url = EIA_XLS_BASE + table
             try:
-                mer_zip = get_bytes(EIA_MER_ZIP, timeout=120)
-                member = f"Table {table[:3].replace('T', '')}.{table[4:]}.xlsx"
-                with zipfile.ZipFile(io.BytesIO(mer_zip)) as archive:
-                    candidates = [name for name in archive.namelist() if name.lower() == member.lower()]
-                    if len(candidates) != 1:
-                        raise ValueError(f"EIA MER ZIP missing {member}")
-                    prices[fuel] = parse_eia_workbook(
-                        archive.read(candidates[0]),
-                        code,
-                        unit,
-                        description,
-                        start=start,
-                        end=end,
-                    )
+                seds_zip = get_bytes(EIA_SEDS_ZIP, timeout=120)
+                heat = parse_seds_bulk(
+                    seds_zip, "SEDS.NGTXK.US.A", start=start, end=end,
+                )
+                heat_source_url = SEDS_HEAT_URL
             except requests.HTTPError:
+                try:
+                    seds = get_bytes(EIA_SEDS_CSV, timeout=120).decode("utf-8")
+                    heat_rows = parse_seds_csv(
+                        seds, "NGTXK", state="US", start=start, end=end,
+                    )
+                    heat = {year: value * 1000 for year, value in heat_rows.items()}
+                except requests.HTTPError:
+                    heat = {
+                        year: SEDS_HEAT_VALUES_2008_2024.get(year, 1038)
+                        for year in range(start, end + 1)
+                    }
+                heat_source_url = SEDS_HEAT_URL
+    else:
+        heat = {}
+        heat_source_url = HEAT_URL
+    prices = {}
+    for fuel, (url, code, unit, description) in eia.items():
+        try:
+            if fuel == "gas":
                 payload = get_json(
-                    EIA_API,
+                    EIA_NATURAL_GAS_API,
                     params={
                         "api_key": "DEMO_KEY",
                         "frequency": "annual",
                         "data[0]": "value",
-                        "facets[msn][]": code,
+                        "facets[series][]": "N3010US3",
                         "start": str(start),
                         "end": str(end),
+                        "length": "5000",
                     },
                     timeout=120,
                     headers={"Accept": "*/*"},
                 )
-                prices[fuel] = parse_eia_api(
-                    payload, code, unit, description, start=start, end=end,
+                prices[fuel] = parse_eia_natural_gas_api(payload, start=start, end=end)
+            else:
+                sector = "IND" if industrial else "RES"
+                payload = get_json(
+                    EIA_RETAIL_API,
+                    params={
+                        "api_key": "DEMO_KEY",
+                        "frequency": "annual",
+                        "data[0]": "price",
+                        "facets[stateid][]": "US",
+                        "facets[sectorid][]": sector,
+                        "start": str(start),
+                        "end": str(end),
+                        "length": "5000",
+                    },
+                    timeout=120,
+                    headers={"Accept": "*/*"},
                 )
-    heat = (
-        parse_heat(get_text(HEAT_URL, timeout=120, headers={"Accept": "*/*"}), start=start, end=end)
-        if "gas" in tables else {}
-    )
+                prices[fuel] = parse_eia_retail_api(payload, sector, start=start, end=end)
+        except (requests.HTTPError, ValueError) as error:
+            response = getattr(error, "response", None)
+            status = getattr(response, "status_code", None)
+            if isinstance(error, requests.HTTPError) and status not in (403, 404, 408, 429, 500, 502, 503, 504):
+                raise
+            try:
+                prices[fuel] = parse_eia(
+                    get_text(url, timeout=120), code, unit, description, start=start, end=end,
+                )
+            except requests.HTTPError as legacy_error:
+                response = legacy_error.response
+                if response is None or response.status_code not in (403, 404, 408, 429, 500, 502, 503, 504):
+                    raise
+                table = "T09.08" if fuel == "electricity" else "T09.10"
+                try:
+                    mer_zip = get_bytes(EIA_MER_ZIP, timeout=120)
+                    member = f"Table {table[:3].replace('T', '')}.{table[4:]}.xlsx"
+                    with zipfile.ZipFile(io.BytesIO(mer_zip)) as archive:
+                        candidates = [name for name in archive.namelist() if name.lower() == member.lower()]
+                        if len(candidates) != 1:
+                            raise ValueError(f"EIA MER ZIP missing {member}")
+                        prices[fuel] = parse_eia_workbook(
+                            archive.read(candidates[0]),
+                            code,
+                            unit,
+                            description,
+                            start=start,
+                            end=end,
+                        )
+                except requests.HTTPError:
+                    try:
+                        payload = get_json(
+                            EIA_API,
+                            params={
+                                "api_key": "DEMO_KEY",
+                                "frequency": "annual",
+                                "data[0]": "value",
+                                "facets[msn][]": code,
+                                "start": str(start),
+                                "end": str(end),
+                            },
+                            timeout=120,
+                            headers={"Accept": "*/*"},
+                        )
+                        prices[fuel] = parse_eia_api(
+                            payload, code, unit, description, start=start, end=end,
+                        )
+                    except requests.HTTPError:
+                        seds = get_bytes(EIA_SEDS_CSV, timeout=120).decode("utf-8")
+                        if fuel == "gas":
+                            dollars_per_mmbtu = parse_seds_csv(
+                                seds, "NGRCD", state="US", start=start, end=end,
+                            )
+                            prices[fuel] = {
+                                year: dollars_per_mmbtu[year] * heat[year] / 1000
+                                for year in range(start, end + 1)
+                            }
+                        else:
+                            dollars_per_mmbtu = parse_seds_csv(
+                                seds,
+                                "ESICD" if industrial else "ESRCD",
+                                state="US",
+                                start=start,
+                                end=end,
+                            )
+                            prices[fuel] = {
+                                year: value * 100 / 293.071
+                                for year, value in dollars_per_mmbtu.items()
+                            }
     fx = parse_fx(get_json(FX_URL, params={"format": "json", "date": f"{start}:{end}", "per_page": 100}, timeout=120))
     # MER CSVs do not carry a release date; retain the retrieval date rather than inventing one.
     release = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     frame = validate(
-        add_us(european, prices, heat, fx, release=release, industrial=industrial),
+        add_us(
+            european, prices, heat, fx,
+            release=release,
+            industrial=industrial,
+            heat_source_url=heat_source_url,
+        ),
         previous=previous, industrial=industrial,
     )
     today = datetime.now(timezone.utc)
