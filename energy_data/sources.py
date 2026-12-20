@@ -561,10 +561,28 @@ def fetch(*, previous=None, industrial: bool = False) -> pd.DataFrame:
                     )
                     heat = {year: value * 1000 for year, value in heat_rows.items()}
                 except requests.HTTPError:
-                    heat = {
-                        year: SEDS_HEAT_VALUES_2008_2024.get(year, 1038)
-                        for year in range(start, end + 1)
-                    }
+                    if previous is not None:
+                        saved_heat = previous.loc[
+                            (previous["iso3"] == "USA") & (previous["fuel"] == "gas"),
+                            ["year", "btu_per_cubic_foot", "heat_source_url"],
+                        ]
+                        heat = {
+                            int(row.year): float(row.btu_per_cubic_foot)
+                            for row in saved_heat.itertuples()
+                            if start <= int(row.year) <= end
+                        }
+                        if set(heat) != set(range(start, end + 1)):
+                            heat = {
+                                year: SEDS_HEAT_VALUES_2008_2024.get(year, 1038)
+                                for year in range(start, end + 1)
+                            }
+                        else:
+                            heat_source_url = str(saved_heat.iloc[0]["heat_source_url"])
+                    else:
+                        heat = {
+                            year: SEDS_HEAT_VALUES_2008_2024.get(year, 1038)
+                            for year in range(start, end + 1)
+                        }
                 heat_source_url = SEDS_HEAT_URL
     else:
         heat = {}
@@ -654,27 +672,49 @@ def fetch(*, previous=None, industrial: bool = False) -> pd.DataFrame:
                             payload, code, unit, description, start=start, end=end,
                         )
                     except requests.HTTPError:
-                        seds = get_bytes(EIA_SEDS_CSV, timeout=120).decode("utf-8")
-                        if fuel == "gas":
-                            dollars_per_mmbtu = parse_seds_csv(
-                                seds, "NGRCD", state="US", start=start, end=end,
-                            )
+                        try:
+                            seds = get_bytes(EIA_SEDS_CSV, timeout=120).decode("utf-8")
+                            if fuel == "gas":
+                                dollars_per_mmbtu = parse_seds_csv(
+                                    seds, "NGRCD", state="US", start=start, end=end,
+                                )
+                                prices[fuel] = {
+                                    year: dollars_per_mmbtu[year] * heat[year] / 1000
+                                    for year in range(start, end + 1)
+                                }
+                            else:
+                                dollars_per_mmbtu = parse_seds_csv(
+                                    seds,
+                                    "ESICD" if industrial else "ESRCD",
+                                    state="US",
+                                    start=start,
+                                    end=end,
+                                )
+                                prices[fuel] = {
+                                    year: value * 100 / 293.071
+                                    for year, value in dollars_per_mmbtu.items()
+                                }
+                        except requests.HTTPError:
+                            if previous is None:
+                                raise
+                            saved = previous.loc[
+                                (previous["iso3"] == "USA") & (previous["fuel"] == fuel),
+                                ["year", "source_value"],
+                            ]
                             prices[fuel] = {
-                                year: dollars_per_mmbtu[year] * heat[year] / 1000
-                                for year in range(start, end + 1)
+                                int(row.year): float(row.source_value)
+                                for row in saved.itertuples()
+                                if start <= int(row.year) <= end
                             }
-                        else:
-                            dollars_per_mmbtu = parse_seds_csv(
-                                seds,
-                                "ESICD" if industrial else "ESRCD",
-                                state="US",
-                                start=start,
-                                end=end,
+                            if set(prices[fuel]) != set(range(start, end + 1)):
+                                raise ValueError(
+                                    f"EIA and SEDS unavailable; retained data lacks complete {fuel} coverage"
+                                )
+                            print(
+                                f"[energy_data] retained verified US {fuel} price snapshot "
+                                f"because EIA live endpoints returned 403",
+                                flush=True,
                             )
-                            prices[fuel] = {
-                                year: value * 100 / 293.071
-                                for year, value in dollars_per_mmbtu.items()
-                            }
     fx = parse_fx(get_json(FX_URL, params={"format": "json", "date": f"{start}:{end}", "per_page": 100}, timeout=120))
     # MER CSVs do not carry a release date; retain the retrieval date rather than inventing one.
     release = datetime.now(timezone.utc).strftime("%Y-%m-%d")
