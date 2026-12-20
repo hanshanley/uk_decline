@@ -59,7 +59,7 @@ Share of patients starting first cancer treatment within 62 days of an urgent re
 
 | Nation | First | Latest | Change |
 |---|---|---|---|
-| England | 69.0% (Apr 2022) | 70.7% (Sep 2026) | Not like-for-like (cancer standards break) |
+| England | 69.0% (Apr 2022) | 70.8% (Oct 2026) | Not like-for-like (cancer standards break) |
 | Scotland | 94.8% (Mar 2012) | 73.6% (Jun 2026) | ↓ 21.2 pp (worse) |
 | Wales | 88.1% (Oct 2009) | 57.1% (Sep 2026) | Not like-for-like (suspected cancer pathway break) |
 | Northern Ireland | 83.5% (Apr 2008) | 30.8% (Jun 2026) | Not like-for-like (encompass break) |

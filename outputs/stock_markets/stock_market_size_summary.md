@@ -50,7 +50,7 @@ Market capitalisation of listed domestic companies as a share of GDP -- the size
 |---|---|---|
 | United Kingdom | 35% (1975) | 97% (2022) |
 | United States | 42% (1975) | 224% (2025) |
-| World | 27% (1975) | 149% (2025) |
+| World | 27% (1975) | 148% (2025) |
 | European Union | 11% (1975) | 50% (2018) |
 | Japan | 26% (1975) | 172% (2025) |
 | China | 30% (2003) | 80% (2025) |

@@ -48,7 +48,7 @@ GBR,United Kingdom,2021,asylum_applications_per_1000_pop,main_applicant,0.719370
 GBR,United Kingdom,2022,asylum_applications_per_1000_pop,main_applicant,1.1376781595599976,"per 1,000 population",legal,count,Derived: Home Office Immigration System Statistics ÷ World Bank SP.POP.TOTL
 GBR,United Kingdom,2023,asylum_applications_per_1000_pop,main_applicant,0.9990660479234159,"per 1,000 population",legal,count,Derived: Home Office Immigration System Statistics ÷ World Bank SP.POP.TOTL
 GBR,United Kingdom,2024,asylum_applications_per_1000_pop,main_applicant,1.188897388894502,"per 1,000 population",legal,count,Derived: Home Office Immigration System Statistics ÷ World Bank SP.POP.TOTL
-GBR,United Kingdom,2025,asylum_applications_per_1000_pop,main_applicant,1.1881215191330752,"per 1,000 population",legal,count,Derived: Home Office Immigration System Statistics ÷ World Bank SP.POP.TOTL
+GBR,United Kingdom,2025,asylum_applications_per_1000_pop,main_applicant,1.1878650974072689,"per 1,000 population",legal,count,Derived: Home Office Immigration System Statistics ÷ World Bank SP.POP.TOTL
 GBR,United Kingdom,2012,emigration,all,448000.0,people,total,outflow,ONS Long-Term International Migration
 GBR,United Kingdom,2013,emigration,all,469000.0,people,total,outflow,ONS Long-Term International Migration
 GBR,United Kingdom,2014,emigration,all,494000.0,people,total,outflow,ONS Long-Term International Migration
@@ -459,7 +459,7 @@ GBR,United Kingdom,2021,emigration_per_1000_pop,all,7.166532294186151,"per 1,000
 GBR,United Kingdom,2022,emigration_per_1000_pop,all,7.5107930687799405,"per 1,000 population",total,outflow,Derived: ONS Long-Term International Migration ÷ World Bank SP.POP.TOTL
 GBR,United Kingdom,2023,emigration_per_1000_pop,all,8.653649709599277,"per 1,000 population",total,outflow,Derived: ONS Long-Term International Migration ÷ World Bank SP.POP.TOTL
 GBR,United Kingdom,2024,emigration_per_1000_pop,all,9.815100821292996,"per 1,000 population",total,outflow,Derived: ONS Long-Term International Migration ÷ World Bank SP.POP.TOTL
-GBR,United Kingdom,2025,emigration_per_1000_pop,all,9.670873688603624,"per 1,000 population",total,outflow,Derived: ONS Long-Term International Migration ÷ World Bank SP.POP.TOTL
+GBR,United Kingdom,2025,emigration_per_1000_pop,all,9.668786509740727,"per 1,000 population",total,outflow,Derived: ONS Long-Term International Migration ÷ World Bank SP.POP.TOTL
 GBR,United Kingdom,2012,immigration,all,643000.0,people,total,inflow,ONS Long-Term International Migration
 GBR,United Kingdom,2013,immigration,all,713000.0,people,total,inflow,ONS Long-Term International Migration
 GBR,United Kingdom,2014,immigration,all,778000.0,people,total,inflow,ONS Long-Term International Migration
@@ -870,7 +870,7 @@ GBR,United Kingdom,2021,immigration_per_1000_pop,all,14.13897100540476,"per 1,00
 GBR,United Kingdom,2022,immigration_per_1000_pop,all,20.669465964870778,"per 1,000 population",total,inflow,Derived: ONS Long-Term International Migration ÷ World Bank SP.POP.TOTL
 GBR,United Kingdom,2023,immigration_per_1000_pop,all,21.02851472433821,"per 1,000 population",total,inflow,Derived: ONS Long-Term International Migration ÷ World Bank SP.POP.TOTL
 GBR,United Kingdom,2024,immigration_per_1000_pop,all,14.60717945757134,"per 1,000 population",total,inflow,Derived: ONS Long-Term International Migration ÷ World Bank SP.POP.TOTL
-GBR,United Kingdom,2025,immigration_per_1000_pop,all,12.074200929670297,"per 1,000 population",total,inflow,Derived: ONS Long-Term International Migration ÷ World Bank SP.POP.TOTL
+GBR,United Kingdom,2025,immigration_per_1000_pop,all,12.071595062012605,"per 1,000 population",total,inflow,Derived: ONS Long-Term International Migration ÷ World Bank SP.POP.TOTL
 GBR,United Kingdom,2018,irregular_arrivals,air,4769.0,detections,irregular,count,Home Office Immigration System Statistics
 GBR,United Kingdom,2019,irregular_arrivals,air,5237.0,detections,irregular,count,Home Office Immigration System Statistics
 GBR,United Kingdom,2020,irregular_arrivals,air,2328.0,detections,irregular,count,Home Office Immigration System Statistics
@@ -918,7 +918,7 @@ GBR,United Kingdom,2021,irregular_arrivals_per_1000_pop,all,0.5492101884200782,"
 GBR,United Kingdom,2022,irregular_arrivals_per_1000_pop,all,0.8068779939677094,"per 1,000 population",irregular,count,Derived: Home Office Immigration System Statistics ÷ World Bank SP.POP.TOTL
 GBR,United Kingdom,2023,irregular_arrivals_per_1000_pop,all,0.5306453025129149,"per 1,000 population",irregular,count,Derived: Home Office Immigration System Statistics ÷ World Bank SP.POP.TOTL
 GBR,United Kingdom,2024,irregular_arrivals_per_1000_pop,all,0.6248466390496673,"per 1,000 population",irregular,count,Derived: Home Office Immigration System Statistics ÷ World Bank SP.POP.TOTL
-GBR,United Kingdom,2025,irregular_arrivals_per_1000_pop,all,0.6693050498654425,"per 1,000 population",irregular,count,Derived: Home Office Immigration System Statistics ÷ World Bank SP.POP.TOTL
+GBR,United Kingdom,2025,irregular_arrivals_per_1000_pop,all,0.6691605996949729,"per 1,000 population",irregular,count,Derived: Home Office Immigration System Statistics ÷ World Bank SP.POP.TOTL
 GBR,United Kingdom,1990,migrant_stock,all,3664896.0,people,total,stock,World Bank WDI
 GBR,United Kingdom,1995,migrant_stock,all,4173053.0,people,total,stock,World Bank WDI
 GBR,United Kingdom,2000,migrant_stock,all,4747902.0,people,total,stock,World Bank WDI
@@ -1345,7 +1345,7 @@ GBR,United Kingdom,2021,net_migration_per_1000_pop,all,6.97243871121861,"per 1,0
 GBR,United Kingdom,2022,net_migration_per_1000_pop,all,13.173457921816784,"per 1,000 population",total,net,Derived: ONS Long-Term International Migration ÷ World Bank SP.POP.TOTL
 GBR,United Kingdom,2023,net_migration_per_1000_pop,all,12.374865014738932,"per 1,000 population",total,net,Derived: ONS Long-Term International Migration ÷ World Bank SP.POP.TOTL
 GBR,United Kingdom,2024,net_migration_per_1000_pop,all,4.777644664482326,"per 1,000 population",total,net,Derived: ONS Long-Term International Migration ÷ World Bank SP.POP.TOTL
-GBR,United Kingdom,2025,net_migration_per_1000_pop,all,2.403327241066674,"per 1,000 population",total,net,Derived: ONS Long-Term International Migration ÷ World Bank SP.POP.TOTL
+GBR,United Kingdom,2025,net_migration_per_1000_pop,all,2.402808552271877,"per 1,000 population",total,net,Derived: ONS Long-Term International Migration ÷ World Bank SP.POP.TOTL
 GBR,United Kingdom,1960,net_migration_wb,all,19953.0,people,total,net,World Bank WDI
 GBR,United Kingdom,1961,net_migration_wb,all,52295.0,people,total,net,World Bank WDI
 GBR,United Kingdom,1962,net_migration_wb,all,76443.0,people,total,net,World Bank WDI
@@ -1477,7 +1477,7 @@ GBR,United Kingdom,2021,net_migration_wb_per_1000_pop,all,6.912224909671832,"per
 GBR,United Kingdom,2022,net_migration_wb_per_1000_pop,all,7.2007362942811515,"per 1,000 population",total,net,Derived: World Bank WDI ÷ World Bank SP.POP.TOTL
 GBR,United Kingdom,2023,net_migration_wb_per_1000_pop,all,6.501517672124449,"per 1,000 population",total,net,Derived: World Bank WDI ÷ World Bank SP.POP.TOTL
 GBR,United Kingdom,2024,net_migration_wb_per_1000_pop,all,6.020611711724715,"per 1,000 population",total,net,Derived: World Bank WDI ÷ World Bank SP.POP.TOTL
-GBR,United Kingdom,2025,net_migration_wb_per_1000_pop,all,5.611279807733821,"per 1,000 population",total,net,Derived: World Bank WDI ÷ World Bank SP.POP.TOTL
+GBR,United Kingdom,2025,net_migration_wb_per_1000_pop,all,5.61006877499928,"per 1,000 population",total,net,Derived: World Bank WDI ÷ World Bank SP.POP.TOTL
 GBR,United Kingdom,1960,uk_population,all,52400000.0,people,total,stock,World Bank WDI
 GBR,United Kingdom,1961,uk_population,all,52800000.0,people,total,stock,World Bank WDI
 GBR,United Kingdom,1962,uk_population,all,53250000.0,people,total,stock,World Bank WDI
@@ -1543,7 +1543,7 @@ GBR,United Kingdom,2021,uk_population,all,66978000.0,people,total,stock,World Ba
 GBR,United Kingdom,2022,uk_population,all,67636000.0,people,total,stock,World Bank WDI
 GBR,United Kingdom,2023,uk_population,all,68526000.0,people,total,stock,World Bank WDI
 GBR,United Kingdom,2024,uk_population,all,69281000.0,people,total,stock,World Bank WDI
-GBR,United Kingdom,2025,uk_population,all,69487000.0,people,total,stock,World Bank WDI
+GBR,United Kingdom,2025,uk_population,all,69502000.0,people,total,stock,World Bank WDI
 GBR,United Kingdom,2005,visas_granted,family,66343.0,visas issued,legal,count,Home Office Immigration System Statistics
 GBR,United Kingdom,2006,visas_granted,family,70155.0,visas issued,legal,count,Home Office Immigration System Statistics
 GBR,United Kingdom,2007,visas_granted,family,64427.0,visas issued,legal,count,Home Office Immigration System Statistics
@@ -1669,7 +1669,7 @@ GBR,United Kingdom,2021,visas_granted_per_1000_pop,family,0.6297888859028338,"pe
 GBR,United Kingdom,2022,visas_granted_per_1000_pop,family,0.6966556271807912,"per 1,000 population",legal,count,Derived: Home Office Immigration System Statistics ÷ World Bank SP.POP.TOTL
 GBR,United Kingdom,2023,visas_granted_per_1000_pop,family,1.168651314829408,"per 1,000 population",legal,count,Derived: Home Office Immigration System Statistics ÷ World Bank SP.POP.TOTL
 GBR,United Kingdom,2024,visas_granted_per_1000_pop,family,1.2292114721207834,"per 1,000 population",legal,count,Derived: Home Office Immigration System Statistics ÷ World Bank SP.POP.TOTL
-GBR,United Kingdom,2025,visas_granted_per_1000_pop,family,0.9494006073078418,"per 1,000 population",legal,count,Derived: Home Office Immigration System Statistics ÷ World Bank SP.POP.TOTL
+GBR,United Kingdom,2025,visas_granted_per_1000_pop,family,0.9491957065983713,"per 1,000 population",legal,count,Derived: Home Office Immigration System Statistics ÷ World Bank SP.POP.TOTL
 GBR,United Kingdom,2005,visas_granted_per_1000_pop,other,2.0543298423544725,"per 1,000 population",legal,count,Derived: Home Office Immigration System Statistics ÷ World Bank SP.POP.TOTL
 GBR,United Kingdom,2006,visas_granted_per_1000_pop,other,2.030081440574873,"per 1,000 population",legal,count,Derived: Home Office Immigration System Statistics ÷ World Bank SP.POP.TOTL
 GBR,United Kingdom,2007,visas_granted_per_1000_pop,other,1.9379521660765648,"per 1,000 population",legal,count,Derived: Home Office Immigration System Statistics ÷ World Bank SP.POP.TOTL
@@ -1690,7 +1690,7 @@ GBR,United Kingdom,2021,visas_granted_per_1000_pop,other,2.7095912090537193,"per
 GBR,United Kingdom,2022,visas_granted_per_1000_pop,other,4.955245727127565,"per 1,000 population",legal,count,Derived: Home Office Immigration System Statistics ÷ World Bank SP.POP.TOTL
 GBR,United Kingdom,2023,visas_granted_per_1000_pop,other,1.962875404955783,"per 1,000 population",legal,count,Derived: Home Office Immigration System Statistics ÷ World Bank SP.POP.TOTL
 GBR,United Kingdom,2024,visas_granted_per_1000_pop,other,1.3813311008790288,"per 1,000 population",legal,count,Derived: Home Office Immigration System Statistics ÷ World Bank SP.POP.TOTL
-GBR,United Kingdom,2025,visas_granted_per_1000_pop,other,1.0396620950681421,"per 1,000 population",legal,count,Derived: Home Office Immigration System Statistics ÷ World Bank SP.POP.TOTL
+GBR,United Kingdom,2025,visas_granted_per_1000_pop,other,1.039437714022618,"per 1,000 population",legal,count,Derived: Home Office Immigration System Statistics ÷ World Bank SP.POP.TOTL
 GBR,United Kingdom,2005,visas_granted_per_1000_pop,study,3.4340042813052443,"per 1,000 population",legal,count,Derived: Home Office Immigration System Statistics ÷ World Bank SP.POP.TOTL
 GBR,United Kingdom,2006,visas_granted_per_1000_pop,study,3.851129771449026,"per 1,000 population",legal,count,Derived: Home Office Immigration System Statistics ÷ World Bank SP.POP.TOTL
 GBR,United Kingdom,2007,visas_granted_per_1000_pop,study,4.014776771115668,"per 1,000 population",legal,count,Derived: Home Office Immigration System Statistics ÷ World Bank SP.POP.TOTL
@@ -1711,7 +1711,7 @@ GBR,United Kingdom,2021,visas_granted_per_1000_pop,study,6.496312221923616,"per 
 GBR,United Kingdom,2022,visas_granted_per_1000_pop,study,9.221390975220297,"per 1,000 population",legal,count,Derived: Home Office Immigration System Statistics ÷ World Bank SP.POP.TOTL
 GBR,United Kingdom,2023,visas_granted_per_1000_pop,study,8.81786475206491,"per 1,000 population",legal,count,Derived: Home Office Immigration System Statistics ÷ World Bank SP.POP.TOTL
 GBR,United Kingdom,2024,visas_granted_per_1000_pop,study,6.046852672449878,"per 1,000 population",legal,count,Derived: Home Office Immigration System Statistics ÷ World Bank SP.POP.TOTL
-GBR,United Kingdom,2025,visas_granted_per_1000_pop,study,6.149927324535525,"per 1,000 population",legal,count,Derived: Home Office Immigration System Statistics ÷ World Bank SP.POP.TOTL
+GBR,United Kingdom,2025,visas_granted_per_1000_pop,study,6.148600040286611,"per 1,000 population",legal,count,Derived: Home Office Immigration System Statistics ÷ World Bank SP.POP.TOTL
 GBR,United Kingdom,2005,visas_granted_per_1000_pop,visitor,23.57825438121219,"per 1,000 population",legal,count,Derived: Home Office Immigration System Statistics ÷ World Bank SP.POP.TOTL
 GBR,United Kingdom,2006,visas_granted_per_1000_pop,visitor,25.48448711041925,"per 1,000 population",legal,count,Derived: Home Office Immigration System Statistics ÷ World Bank SP.POP.TOTL
 GBR,United Kingdom,2007,visas_granted_per_1000_pop,visitor,23.27664170958039,"per 1,000 population",legal,count,Derived: Home Office Immigration System Statistics ÷ World Bank SP.POP.TOTL
@@ -1732,7 +1732,7 @@ GBR,United Kingdom,2021,visas_granted_per_1000_pop,visitor,6.001627400041805,"pe
 GBR,United Kingdom,2022,visas_granted_per_1000_pop,visitor,20.642276302560767,"per 1,000 population",legal,count,Derived: Home Office Immigration System Statistics ÷ World Bank SP.POP.TOTL
 GBR,United Kingdom,2023,visas_granted_per_1000_pop,visitor,28.52904007238129,"per 1,000 population",legal,count,Derived: Home Office Immigration System Statistics ÷ World Bank SP.POP.TOTL
 GBR,United Kingdom,2024,visas_granted_per_1000_pop,visitor,31.17073945237511,"per 1,000 population",legal,count,Derived: Home Office Immigration System Statistics ÷ World Bank SP.POP.TOTL
-GBR,United Kingdom,2025,visas_granted_per_1000_pop,visitor,32.23023011498553,"per 1,000 population",legal,count,Derived: Home Office Immigration System Statistics ÷ World Bank SP.POP.TOTL
+GBR,United Kingdom,2025,visas_granted_per_1000_pop,visitor,32.22327415038416,"per 1,000 population",legal,count,Derived: Home Office Immigration System Statistics ÷ World Bank SP.POP.TOTL
 GBR,United Kingdom,2005,visas_granted_per_1000_pop,work,4.03011820658018,"per 1,000 population",legal,count,Derived: Home Office Immigration System Statistics ÷ World Bank SP.POP.TOTL
 GBR,United Kingdom,2006,visas_granted_per_1000_pop,work,4.102153571871135,"per 1,000 population",legal,count,Derived: Home Office Immigration System Statistics ÷ World Bank SP.POP.TOTL
 GBR,United Kingdom,2007,visas_granted_per_1000_pop,work,3.3558665117544284,"per 1,000 population",legal,count,Derived: Home Office Immigration System Statistics ÷ World Bank SP.POP.TOTL
@@ -1753,4 +1753,4 @@ GBR,United Kingdom,2021,visas_granted_per_1000_pop,work,3.571217414673475,"per 1
 GBR,United Kingdom,2022,visas_granted_per_1000_pop,work,6.232849370157904,"per 1,000 population",legal,count,Derived: Home Office Immigration System Statistics ÷ World Bank SP.POP.TOTL
 GBR,United Kingdom,2023,visas_granted_per_1000_pop,work,8.954659545282082,"per 1,000 population",legal,count,Derived: Home Office Immigration System Statistics ÷ World Bank SP.POP.TOTL
 GBR,United Kingdom,2024,visas_granted_per_1000_pop,work,5.31370794301468,"per 1,000 population",legal,count,Derived: Home Office Immigration System Statistics ÷ World Bank SP.POP.TOTL
-GBR,United Kingdom,2025,visas_granted_per_1000_pop,work,3.747895289766431,"per 1,000 population",legal,count,Derived: Home Office Immigration System Statistics ÷ World Bank SP.POP.TOTL
+GBR,United Kingdom,2025,visas_granted_per_1000_pop,work,3.747086414779431,"per 1,000 population",legal,count,Derived: Home Office Immigration System Statistics ÷ World Bank SP.POP.TOTL
