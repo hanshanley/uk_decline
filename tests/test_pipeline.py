@@ -145,7 +145,7 @@ def test_pip_all_country_failure_propagates_and_permanent_errors_are_not_retried
     import requests
     from europe_data import pip
 
-    for status, expected in ((502, 3), (400, 1)):
+    for status, expected in ((502, 4), (400, 1)):
         monkeypatch.setattr(pip, "_valid_codes", None)
         response = requests.Response()
         response.status_code = status
@@ -154,6 +154,78 @@ def test_pip_all_country_failure_propagates_and_permanent_errors_are_not_retried
         with pytest.raises(requests.HTTPError, match="source unavailable"):
             pip.fetch(2021, 2021, iso3s=["GBR"])
         assert download.call_count == expected
+
+
+def test_pip_annual_recovery_preserves_observed_surveys_and_parameters(monkeypatch):
+    import requests
+    from europe_data import pip
+
+    monkeypatch.setattr(pip, "_valid_codes", {"GBR", "USA"})
+    calls = []
+
+    def download(url, params):
+        calls.append(params)
+        assert params["ppp_version"] == 2021
+        assert params["fill_gaps"] == "false"
+        if params["year"] == "all":
+            response = requests.Response()
+            response.status_code = 502
+            raise requests.HTTPError("Bad Gateway", response=response)
+        assert params["country"] == "all"
+        common = dict(reporting_year=params["year"], reporting_level="national", welfare_type="income")
+        return [
+            dict(common, country_code="GBR", median=50, survey_comparability=1),
+            dict(common, country_code="USA", median=999, is_interpolated=True),
+            dict(common, country_code="AGO", median=2),
+        ]
+
+    monkeypatch.setattr(pip, "get_json", download)
+    rows = pip.fetch(2020, 2021, iso3s=["GBR", "USA"])
+    assert [p["year"] for p in calls] == ["all", "all", 2020, 2021]
+    assert [(r["iso3"], r["year"], r["value"], r["survey_comparability"]) for r in rows] == [
+        ("GBR", 2020, 50, 1), ("GBR", 2021, 50, 1),
+    ]
+
+
+def test_pip_annual_recovery_rejects_malformed_or_wrong_year_results(monkeypatch):
+    import pytest
+    import requests
+    from europe_data import pip
+
+    monkeypatch.setattr(pip, "_valid_codes", {"GBR"})
+    for malformed in ({"error": "unavailable"}, [None], [{"reporting_year": 2019}]):
+        def download(url, params):
+            if params["year"] == "all":
+                response = requests.Response()
+                response.status_code = 502
+                raise requests.HTTPError("Bad Gateway", response=response)
+            return malformed
+
+        monkeypatch.setattr(pip, "get_json", download)
+        with pytest.raises(ValueError, match="annual survey"):
+            pip.fetch(2021, 2021, iso3s=["GBR"])
+
+
+def test_pip_annual_recovery_does_not_return_partial_years(monkeypatch):
+    import pytest
+    import requests
+    from europe_data import pip
+
+    monkeypatch.setattr(pip, "_valid_codes", {"GBR"})
+    calls = []
+
+    def download(url, params):
+        calls.append(params["year"])
+        if params["year"] == 2020:
+            return [dict(reporting_year=2020, country_code="GBR", median=50, welfare_type="income")]
+        response = requests.Response()
+        response.status_code = 502
+        raise requests.HTTPError("source unavailable", response=response)
+
+    monkeypatch.setattr(pip, "get_json", download)
+    with pytest.raises(requests.HTTPError, match="source unavailable"):
+        pip.fetch(2020, 2022, iso3s=["GBR"])
+    assert calls == ["all", "all", 2020, 2021]
 
 
 def test_pip_malformed_country_metadata_cannot_silently_remove_all_income(monkeypatch):

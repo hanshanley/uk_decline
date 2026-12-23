@@ -75,7 +75,21 @@ def fetch(
         if not transient_error(error):
             raise
         print("[pip] targeted query unavailable; requesting fresh all-country surveys", flush=True)
-        payload = get_json(BASE, params={**params, "country": "all"})
+        try:
+            payload = get_json(BASE, params={**params, "country": "all"})
+        except requests.RequestException as error:
+            if not transient_error(error):
+                raise
+            print("[pip] all-year query unavailable; requesting fresh annual surveys", flush=True)
+            payload = []
+            for year in range(start, end + 1):
+                annual = get_json(BASE, params={**params, "country": "all", "year": year})
+                if not isinstance(annual, list) or any(
+                    not isinstance(row, dict) or row.get("reporting_year") != year
+                    for row in annual
+                ):
+                    raise ValueError(f"Invalid PIP annual survey response: {year}")
+                payload.extend(annual)
         iso3_list = requested
         all_countries = True
     if not isinstance(payload, list) or any(not isinstance(row, dict) for row in payload):

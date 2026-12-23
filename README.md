@@ -117,7 +117,9 @@ before any partial indicator is returned. PIP survey incomes use their separate 
 If PIP's country-list or targeted survey endpoint exhausts transient-error retries,
 income refreshes request fresh all-country PIP surveys and filter locally. Both
 paths retain the 2021 PPP vintage, national observed surveys and original welfare
-definitions; failure of both requests still blocks publication.
+definitions. If both all-year queries fail transiently, fresh annual all-country
+queries recover the requested years with the same parameters. Malformed annual
+responses or any failed year still block publication.
 
 All World Bank clients use the same pooled HTTP helper, including trade, homicide,
 age structure and population pyramids. Requests revalidate cached responses from
