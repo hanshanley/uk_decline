@@ -11,6 +11,11 @@ import subprocess
 
 from bs4 import BeautifulSoup
 import pandas as pd
+from pandas.tseries.holiday import (
+    AbstractHolidayCalendar, EasterMonday, GoodFriday, Holiday, MO,
+    next_monday, next_monday_or_tuesday,
+)
+from pandas.tseries.offsets import DateOffset
 import requests
 
 from europe_data._http import get_text
@@ -38,6 +43,32 @@ DAILY_URL = (
     "?csv.x=yes&Datefrom=01/Jan/2000&Dateto=now&SeriesCodes=IUDMNPY"
     "&CSVF=TN&UsingCodes=Y&VPD=Y&VFD=N"
 )
+
+
+class _UKBankHolidays(AbstractHolidayCalendar):
+    """England and Wales bank holidays for the daily series' 2000+ coverage."""
+
+    rules = [
+        Holiday("New Year", month=1, day=1, observance=next_monday),
+        GoodFriday, EasterMonday,
+        Holiday("Early May", month=5, day=1, offset=DateOffset(weekday=MO(1))),
+        Holiday("Spring", month=5, day=31, offset=DateOffset(weekday=MO(-1))),
+        Holiday("Summer", month=8, day=31, offset=DateOffset(weekday=MO(-1))),
+        Holiday("Christmas", month=12, day=25, observance=next_monday),
+        Holiday("Boxing Day", month=12, day=26, observance=next_monday_or_tuesday),
+    ]
+
+
+def _uk_bank_holidays(start: pd.Timestamp, end: pd.Timestamp) -> pd.DatetimeIndex:
+    holidays = _UKBankHolidays().holidays(start=start, end=end)
+    # Moved holidays and exceptional closures during the series' coverage.
+    moved = {"2002-05-27": "2002-06-04", "2012-05-28": "2012-06-04",
+             "2020-05-04": "2020-05-08", "2022-05-30": "2022-06-02"}
+    extra = ["2002-06-03", "2011-04-29", "2012-06-05", "2022-06-03",
+             "2022-09-19", "2023-05-08"]
+    holidays = holidays.difference(pd.to_datetime(list(moved)))
+    additions = pd.to_datetime([*moved.values(), *extra])
+    return holidays.union(additions[(additions >= start) & (additions <= end)])
 
 
 def parse_daily_yields(text: str) -> pd.DataFrame:
@@ -99,8 +130,15 @@ def validate_daily(
         old = pd.to_datetime(previous["date"], errors="raise")
         if not old.isin(frame["date"]).all():
             raise ValueError("Daily gilt-yield refresh lost previously published observations")
-    if require_recent and (today - frame["date"].max()).days > 7:
-        raise ValueError("Bank of England daily gilt yields are more than seven days old")
+    if require_recent:
+        latest = frame["date"].max().normalize()
+        weekdays = pd.bdate_range(latest + pd.Timedelta(days=1), today.normalize())
+        working_days = weekdays.difference(_uk_bank_holidays(latest, today.normalize()))
+        if len(working_days) > 5:
+            raise ValueError(
+                "Bank of England daily gilt yields are more than five UK working days old "
+                f"(latest {latest:%Y-%m-%d}, checked {today:%Y-%m-%d})"
+            )
     return frame.sort_values("date").reset_index(drop=True)
 
 

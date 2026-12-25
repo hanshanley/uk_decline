@@ -95,7 +95,7 @@ def test_daily_yield_parser_rejects_wrong_series_and_invalid_observations(text):
 def test_daily_yield_validation_checks_freshness_and_preserves_history(daily_frame):
     today = pd.Timestamp("2026-10-14")
     sources.validate_daily(daily_frame, require_recent=True, as_of=today)
-    with pytest.raises(ValueError, match="seven days"):
+    with pytest.raises(ValueError, match="five UK working days"):
         sources.validate_daily(
             daily_frame, require_recent=True, as_of=pd.Timestamp("2026-10-22"),
         )
@@ -105,6 +105,31 @@ def test_daily_yield_validation_checks_freshness_and_preserves_history(daily_fra
         sources.validate_daily(daily_frame.iloc[:-1], previous=daily_frame, as_of=today)
     with pytest.raises(ValueError, match="historical"):
         sources.validate_daily(daily_frame[daily_frame["date"].dt.year != 2005], as_of=today)
+
+
+@pytest.mark.parametrize("latest,accepted,rejected", [
+    ("2026-12-17", "2026-12-28", "2026-12-29"),
+    ("2026-12-24", "2027-01-05", "2027-01-06"),
+    ("2026-03-30", "2026-04-08", "2026-04-09"),
+    ("2026-08-24", "2026-09-01", "2026-09-02"),
+])
+def test_daily_freshness_counts_uk_working_days(daily_frame, latest, accepted, rejected):
+    frame = daily_frame[daily_frame["date"] < latest].copy()
+    last = daily_frame.iloc[[-1]].copy()
+    last["date"] = pd.Timestamp(latest)
+    frame = pd.concat([frame, last], ignore_index=True)
+    sources.validate_daily(frame, require_recent=True, as_of=pd.Timestamp(accepted))
+    with pytest.raises(ValueError, match=f"latest {latest}"):
+        sources.validate_daily(frame, require_recent=True, as_of=pd.Timestamp(rejected))
+
+
+def test_uk_holidays_handle_substitutes_and_exceptional_closures():
+    holidays = sources._uk_bank_holidays(pd.Timestamp("2000-01-01"), pd.Timestamp("2027-12-31"))
+    for date in ("2021-12-27", "2021-12-28", "2022-01-03", "2022-06-02",
+                 "2022-06-03", "2022-09-19", "2023-05-08", "2027-12-28"):
+        assert pd.Timestamp(date) in holidays
+    for date in ("2020-05-04", "2022-05-30", "2026-12-24", "2026-12-29"):
+        assert pd.Timestamp(date) not in holidays
 
 
 def test_failed_daily_download_preserves_both_saved_inputs(

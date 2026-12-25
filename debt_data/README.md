@@ -33,6 +33,9 @@ provides the recent UK view. It is a fitted yield-curve observation, shown from
 2020 onward, not Bank Rate or the actual interest bill on existing debt.
 The last observation's full date and value are printed above the plot.
 Non-trading days and missing observations are not filled.
+Live refreshes reject observations older than five UK working days, excluding
+weekends and England and Wales bank holidays, including substitute holidays.
+This allows for holiday publication gaps while retaining a bounded freshness check.
 
 This daily series is shown separately from the international monthly comparison
 below. The two sources differ in frequency and construction and are never spliced.
