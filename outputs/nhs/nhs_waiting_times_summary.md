@@ -11,7 +11,7 @@ Recorded elective pathways / ongoing waits, not unique people. Scotland sums out
 |---|---|---|---|
 | England | 4.19M (Aug 2007) | 7.08M (Oct 2026) | Not like-for-like (community-service scope, sexual-health scope break) |
 | Scotland | 247k (Oct 2012) | 669k (Oct 2026) | ↑ 422k (worse) |
-| Wales | 392k (Sep 2011) | 721k (Sep 2026) | ↑ 329k (worse) |
+| Wales | 392k (Sep 2011) | 722k (Oct 2026) | ↑ 329k (worse) |
 | Northern Ireland | 77k (Jun 2008) | 505k (Sep 2026) | Not like-for-like (encompass break) |
 
 > Caveat: England/Wales report referral-to-treatment 'incomplete pathways'; Scotland reports 'ongoing waits' by stage of treatment; NI reports outpatient/inpatient/day-case waits separately (only outpatient waits are used here). These count waits, not unique people, and are not directly comparable across nations. England excludes non-English commissioned treatment entries and estimates for missing providers. It excludes sexual-health pathways from April 2013 and community-service pathways from February 2024. NI's encompass rollout from November 2023 introduces a break: the Department says encompass and legacy figures are not directly comparable.
@@ -36,7 +36,7 @@ Median waiting time of patients still waiting to start treatment.
 | Nation | First | Latest | Change |
 |---|---|---|---|
 | England | 6.5 wks (Oct 2015) | 12.5 wks (Oct 2026) | Not like-for-like (community-service scope break) |
-| Wales | 8.7 wks (Sep 2011) | 17.3 wks (Sep 2026) | ↑ 8.6 wks (worse) |
+| Wales | 8.7 wks (Sep 2011) | 17.8 wks (Oct 2026) | ↑ 9.1 wks (worse) |
 
 > Caveat: England is estimated from weekly count bands (midpoint of the median band); Wales reports its median. Scotland's stage medians cannot be combined into a pooled median and are not included.
 
@@ -48,7 +48,7 @@ Share of A&E attendances admitted, transferred or discharged within 4 hours (tar
 |---|---|---|---|
 | England | 88.6% (Apr 2018) | 73.0% (Nov 2026) | ↓ 15.6 pp (worse) |
 | Scotland | 96.6% (Jul 2007) | 63.1% (Oct 2026) | ↓ 33.5 pp (worse) |
-| Wales | 91.7% (Oct 2009) | 61.1% (Oct 2026) | ↓ 30.6 pp (worse) |
+| Wales | 91.7% (Oct 2009) | 59.9% (Nov 2026) | ↓ 31.8 pp (worse) |
 | Northern Ireland | 91.4% (Apr 2008) | 41.7% (Sep 2026) | Not like-for-like (encompass break) |
 
 > Caveat: Emergency-department 4-hour scope differs (all types vs major/Type-1 only) and reporting cadence varies (weekly/monthly) between nations. NI includes Types 1–3 (including urgent care centres); service mix changes over time. Its rate uses classified waiting-time bands, which can cover fewer records than total attendances. Its encompass recording changes are conservatively segmented, and the affected statistics are in development.
@@ -60,8 +60,8 @@ Share of patients starting first cancer treatment within 62 days of an urgent re
 | Nation | First | Latest | Change |
 |---|---|---|---|
 | England | 69.0% (Apr 2022) | 70.8% (Oct 2026) | Not like-for-like (cancer standards break) |
-| Scotland | 94.8% (Mar 2012) | 73.6% (Jun 2026) | ↓ 21.2 pp (worse) |
-| Wales | 88.1% (Oct 2009) | 57.1% (Sep 2026) | Not like-for-like (suspected cancer pathway break) |
+| Scotland | 94.8% (Mar 2012) | 72.9% (Sep 2026) | ↓ 21.9 pp (worse) |
+| Wales | 88.1% (Oct 2009) | 56.8% (Oct 2026) | Not like-for-like (suspected cancer pathway break) |
 | Northern Ireland | 83.5% (Apr 2008) | 30.8% (Jun 2026) | Not like-for-like (encompass break) |
 
 > Caveat: 62-day cancer pathway definitions and standards were revised at different times per nation. England's October 2023 standards change is a comparability break, not an improvement or deterioration in performance. Wales changes from the urgent suspected pathway to the broader suspected cancer pathway from June 2019, with an earlier clock start. NI's encompass rollout from November 2023 also breaks comparability; revised 62-day counts replace superseded data. Months missing any trust are omitted.
@@ -74,7 +74,7 @@ Share of patients on the diagnostic-test waiting list who have been waiting 6 we
 |---|---|---|---|
 | England | 1.3% (Jun 2012) | 20.4% (Oct 2026) | ↑ 19.1 pp (worse) |
 | Scotland | 14.0% (Sep 2007) | 29.9% (Oct 2026) | ↑ 15.9 pp (worse) |
-| Wales | 48.5% (Aug 2024) | 40.5% (Sep 2026) | ↓ 8.0 pp (better) |
+| Wales | 48.5% (Aug 2024) | 37.0% (Oct 2026) | ↓ 11.5 pp (better) |
 | Northern Ireland | 36.1% (Mar 2008) | 70.8% (Sep 2026) | Not like-for-like (encompass break) |
 
 > Caveat: Diagnostic-test waiting lists cover different test sets per nation. NI's current target is 9 weeks, not the 6-week threshold shown here; its encompass rollout from November 2023 breaks comparability with legacy figures. Welsh six-week values use detailed bands available from August 2024 only; the historical over-eight-week series is a separate metric, not a substitute or a continuation of this series.
@@ -85,7 +85,7 @@ Share of Welsh diagnostic pathways waiting over 8 weeks.
 
 | Nation | First | Latest | Change |
 |---|---|---|---|
-| Wales | 4.0% (Oct 2009) | 31.5% (Sep 2026) | ↑ 27.6 pp (worse) |
+| Wales | 4.0% (Oct 2009) | 27.8% (Oct 2026) | ↑ 23.9 pp (worse) |
 
 > Caveat: Wales's diagnostic target is 8 weeks. This series must not be compared as if it used the six-week threshold of the other nations.
 
