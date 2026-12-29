@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 from pathlib import Path
 
 import pandas as pd
@@ -36,6 +37,7 @@ def main(argv: list[str] | None = None) -> int:
         previous_daily = pd.read_csv(args.daily_csv) if args.daily_csv.exists() else None
         daily = sources.validate_daily(
             sources.fetch_daily(), previous=previous_daily, require_recent=True,
+            check_only=os.environ.get("UK_SOURCE_CHECK_ONLY") == "true",
         )
     outputs = charts.make_charts(frame, args.out, daily=daily, budget=budget)
     if not args.from_csv:

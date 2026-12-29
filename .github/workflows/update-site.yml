@@ -55,6 +55,8 @@ jobs:
         run: python -m pytest tests/ -q
       - name: Refresh source data and figures
         if: steps.mode.outputs.refresh_data == 'true'
+        env:
+          UK_SOURCE_CHECK_ONLY: ${{ steps.mode.outputs.publish == 'false' }}
         shell: bash
         run: |
           python scripts/refresh_data.py --check-all --report "$RUNNER_TEMP/refresh-report.json" \

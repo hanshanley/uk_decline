@@ -104,6 +104,7 @@ def parse_daily_yields(text: str) -> pd.DataFrame:
 def validate_daily(
     frame: pd.DataFrame, previous: pd.DataFrame | None = None, *,
     require_recent: bool = False, as_of: pd.Timestamp | None = None,
+    check_only: bool = False,
 ) -> pd.DataFrame:
     if not set(FIELDS).issubset(frame.columns) or frame.empty or frame[FIELDS].isna().any().any():
         raise ValueError("Daily gilt-yield data has missing fields or observations")
@@ -135,10 +136,13 @@ def validate_daily(
         weekdays = pd.bdate_range(latest + pd.Timedelta(days=1), today.normalize())
         working_days = weekdays.difference(_uk_bank_holidays(latest, today.normalize()))
         if len(working_days) > 5:
-            raise ValueError(
+            message = (
                 "Bank of England daily gilt yields are more than five UK working days old "
                 f"(latest {latest:%Y-%m-%d}, checked {today:%Y-%m-%d})"
             )
+            if not check_only or previous is None or previous.empty:
+                raise ValueError(message)
+            print(f"::warning::{message}. This delay would block publication.", flush=True)
     return frame.sort_values("date").reset_index(drop=True)
 
 
@@ -149,7 +153,8 @@ def fetch_daily() -> pd.DataFrame:
          "--max-time", "90", "--retry", "2", DAILY_URL],
         capture_output=True, text=True, check=True, timeout=300,
     )
-    return validate_daily(parse_daily_yields(result.stdout), require_recent=True)
+    # The caller checks freshness alongside coverage of the published history.
+    return parse_daily_yields(result.stdout)
 
 
 def _number(value: str) -> float:

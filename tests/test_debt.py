@@ -123,6 +123,19 @@ def test_daily_freshness_counts_uk_working_days(daily_frame, latest, accepted, r
         sources.validate_daily(frame, require_recent=True, as_of=pd.Timestamp(rejected))
 
 
+def test_check_only_warns_on_delayed_yields_only_with_intact_history(daily_frame, capsys):
+    options = dict(require_recent=True, check_only=True, as_of=pd.Timestamp("2026-10-20"))
+    sources.validate_daily(daily_frame, previous=daily_frame, **options)
+    warning = capsys.readouterr().out
+    assert "::warning::" in warning and "latest 2026-10-12" in warning
+    with pytest.raises(ValueError, match="previously published"):
+        sources.validate_daily(daily_frame.iloc[:-1], previous=daily_frame, **options)
+    with pytest.raises(ValueError, match="five UK working days"):
+        sources.validate_daily(daily_frame, **options)
+    with pytest.raises(ValueError, match="five UK working days"):
+        sources.validate_daily(daily_frame, previous=daily_frame, **{**options, "check_only": False})
+
+
 def test_uk_holidays_handle_substitutes_and_exceptional_closures():
     holidays = sources._uk_bank_holidays(pd.Timestamp("2000-01-01"), pd.Timestamp("2027-12-31"))
     for date in ("2021-12-27", "2021-12-28", "2022-01-03", "2022-06-02",
