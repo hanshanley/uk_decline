@@ -22,7 +22,9 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import json
 import os
+from pathlib import Path
 import sys
 
 from tqdm import tqdm
@@ -64,8 +66,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     )
     p.add_argument("--start", type=int, default=1960, help="First year (inclusive).")
     p.add_argument(
-        "--end", type=int, default=dt.date.today().year - 1,
-        help="Last year (inclusive); defaults to the latest complete calendar year."
+        "--end", type=int,
+        help="Require this last year. By default allow one unpublished trailing year of structure data."
     )
     p.add_argument(
         "--sources",
@@ -122,6 +124,9 @@ def _print_summary(all_rows: list[dict], year: int | None) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
+    automatic = args.end is None
+    if automatic:
+        args.end = dt.date.today().year - 1
     if args.start > args.end:
         print("error: --start must be <= --end", file=sys.stderr)
         return 2
@@ -142,6 +147,17 @@ def main(argv: list[str] | None = None) -> int:
 
     def with_fallback(name: str, rows: list[dict], owned: tuple[str, ...]) -> list[dict]:
         if rows:
+            if (automatic and name == "structure" and args.start < args.end
+                    and max(row["year"] for row in rows) == args.end - 1):
+                # The chart sidecar survives on fresh runners even when source CSVs don't.
+                chart = Path(args.charts_dir) / "share_65plus_over_time.json"
+                if chart.exists():
+                    published = max(int(p[2]) for s in json.loads(chart.read_text())["series"]
+                                    for p in s["points"])
+                    if published >= args.end:
+                        raise RuntimeError(f"structure: lost published age data for {published}")
+                tqdm.write(f"  structure: no {args.end} release yet, using through {args.end - 1}")
+                args.end -= 1
             _validate_live_rows(name, rows, owned, args.start, args.end)
             source_accessed[name] = dt.date.today().isoformat()
             return rows
@@ -157,7 +173,8 @@ def main(argv: list[str] | None = None) -> int:
         tqdm.write(f"  {name}: using manual fallback ({len(scoped)} rows)")
         return scoped
 
-    for name in tqdm(args.sources, desc="sources", unit="src"):
+    # Resolve the common end year before requesting the pyramid counts.
+    for name in tqdm(sorted(args.sources, key=SOURCES.index), desc="sources", unit="src"):
         if name == "structure":
             try:
                 rows = worldbank.fetch(args.start, args.end)

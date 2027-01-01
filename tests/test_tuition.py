@@ -444,6 +444,32 @@ def test_bls_uses_published_annual_not_december_or_monthly_average():
                      2024, 2025) == {2024: 313.689, 2025: 321.943}
 
 
+def test_bls_pending_year_advances_only_on_m13_and_cannot_regress(tmp_path, monkeypatch):
+    import pytest
+    from tuition import cpi
+
+    end = cpi.dt.date.today().year - 1
+    path = tmp_path / "cpi.csv"
+    path.write_text(f"year,index,series_id\n{config.REAL_BASE_YEAR},100,{cpi.SERIES_ID}\n")
+    monkeypatch.setattr(config, "CPI_CSV", path)
+    missing = {end}
+    monkeypatch.setattr(cpi, "get_json", lambda url, p: _bls_payload([
+        (y, 100) for y in range(p["startyear"], p["endyear"] + 1) if y not in missing
+    ]))
+    cpi.main()
+    assert cpi.load_cpi(end - 1, end) == {end - 1: 100}
+    missing.clear()
+    cpi.main()
+    assert cpi.load_cpi(end, end) == {end: 100}
+    saved = path.read_bytes()
+    for year in (end, end - 1):
+        missing.add(year)
+        with pytest.raises(ValueError, match="BLS CPI"):
+            cpi.main()
+        assert path.read_bytes() == saved
+        missing.clear()
+
+
 def test_bls_invalid_refresh_preserves_saved_data(tmp_path, monkeypatch):
     import pytest
     from tuition import cpi

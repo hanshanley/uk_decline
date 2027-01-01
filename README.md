@@ -83,6 +83,13 @@ complete-refresh date advances. Source failures, lost required coverage or stale
 figures stop publication. A partial `--only` run does not claim a complete refresh.
 The workflow tests and builds the result before pushing refreshed inputs.
 
+At the start of a year, the World Bank age structure series and US tuition
+CPI may still lack the previous year's annual release. Automatic refreshes
+allow one entirely absent trailing year for each source and use live data
+through the prior year. Age pyramids follow the structure series' end year.
+If you specify `--end`, age data must cover that year. Partial age releases,
+missing historical years and loss of a published year still block publication.
+
 Source JSON, HTML, spreadsheet and streamed downloads share bounded transient-error
 retries: at most five attempts, cache revalidation on retry, and immediate failure
 for permanent HTTP errors. World Bank indicator endpoints also recover boundedly

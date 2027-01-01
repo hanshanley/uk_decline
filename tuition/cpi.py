@@ -18,7 +18,7 @@ SOURCE_URL = f"https://api.bls.gov/publicAPI/v2/timeseries/data/{SERIES_ID}"
 START_YEAR = 1963
 
 
-def parse(payload: dict, start: int, end: int) -> dict[int, float]:
+def parse(payload: dict, start: int, end: int, *, pending_end: bool = False) -> dict[int, float]:
     """Select published annual (M13) observations, never monthly estimates."""
     if payload.get("status") != "REQUEST_SUCCEEDED":
         raise ValueError(f"BLS CPI request failed: {payload.get('message')}")
@@ -35,6 +35,8 @@ def parse(payload: dict, start: int, end: int) -> dict[int, float]:
         if not math.isfinite(value) or value <= 0:
             raise ValueError(f"BLS CPI invalid annual index for {year}: {value}")
         annual[year] = value
+    if pending_end and end not in annual:
+        end -= 1
     if set(annual) != set(range(start, end + 1)):
         raise ValueError(f"BLS CPI missing annual observations for {start}-{end}")
     return annual
@@ -67,7 +69,11 @@ def main() -> None:
         payload = get_json(SOURCE_URL, {
             "startyear": start, "endyear": stop, "annualaverage": "true",
         })
-        annual.update(parse(payload, start, stop))
+        annual.update(parse(payload, start, stop, pending_end=stop == end))
+    if end not in annual:
+        if end in load_cpi(end, end):
+            raise ValueError(f"BLS CPI lost published annual observation for {end}")
+        print(f"[CPI] awaiting published annual average for {end}")
     with open(config.CPI_CSV, "w", newline="") as fh:
         writer = csv.DictWriter(
             fh, fieldnames=["year", "index", "series_id", "source_url", "notes"],
@@ -84,7 +90,7 @@ def main() -> None:
                     if year == 2025 else "BLS published annual average (M13); 1982-84=100"
                 ),
             })
-    print(f"[CPI] wrote {len(annual)} annual observations through {end}: {config.CPI_CSV}")
+    print(f"[CPI] wrote {len(annual)} annual observations through {max(annual)}: {config.CPI_CSV}")
 
 
 if __name__ == "__main__":

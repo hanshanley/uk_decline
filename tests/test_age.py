@@ -29,8 +29,25 @@ def test_make_row_us_region():
     assert combine.make_row("USA", 2024, "pop_share_65plus_pct", 17.9, "s")["region"] == config.US
 
 
-def test_cli_defaults_to_latest_complete_year():
-    assert fetch_age.parse_args([]).end == fetch_age.dt.date.today().year - 1
+def test_age_release_lag_only_allows_one_absent_unpublished_year(monkeypatch, tmp_path):
+    end = fetch_age.dt.date.today().year - 1
+    monkeypatch.setattr(config, "iso3_codes", lambda: ["GBR"])
+    rows = [combine.make_row("GBR", end - 1, m, 20, "source") for m in worldbank.METRICS]
+    monkeypatch.setattr(worldbank, "fetch", lambda *args: rows)
+    args = ["--start", str(end - 1), "--sources", "structure", "--no-charts",
+            "--out", str(tmp_path), "--charts-dir", str(tmp_path)]
+    assert fetch_age.main(args) == 0
+    with pytest.raises(RuntimeError, match="incomplete"):
+        fetch_age.main(args + ["--end", str(end)])
+    rows.append(combine.make_row("GBR", end, worldbank.METRICS[0], 20, "source"))
+    with pytest.raises(RuntimeError, match="incomplete"):
+        fetch_age.main(args)
+    rows.pop()
+    (tmp_path / "share_65plus_over_time.json").write_text(json.dumps({
+        "series": [{"points": [[0, 0, str(end), "20%"]]}],
+    }))
+    with pytest.raises(RuntimeError, match="lost published"):
+        fetch_age.main(args)
 
 
 def test_make_row_rejects_unknown_metric():
