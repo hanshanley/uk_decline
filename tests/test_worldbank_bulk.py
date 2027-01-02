@@ -19,15 +19,15 @@ YEAR = date.today().year - 1
 INDICATOR = "NY.GDP.PCAP.KD"
 
 
-def archive(source=2, defect=None):
-    fields = [*bulk.FIELDS, str(YEAR - 1), str(YEAR)]
+def archive(source=2, defect=None, latest=YEAR):
+    fields = [*bulk.FIELDS, str(latest - 1), str(latest)]
     data = io.StringIO()
     writer = csv.DictWriter(data, fieldnames=fields)
     writer.writeheader()
     row = {
         "Country Name": "United Kingdom", "Country Code": "GBR",
         "Indicator Name": "GDP", "Indicator Code": INDICATOR,
-        str(YEAR - 1): "42", str(YEAR): "43",
+        str(latest - 1): "42", str(latest): "43",
     }
     if defect == "nonfinite":
         row[str(YEAR)] = "nan"
@@ -71,6 +71,25 @@ def test_invalid_bulk_profiles_use_live_api_without_returning_partial_bulk_rows(
         {"date": str(YEAR), "value": 99},
     ]
     download.assert_called_once()
+
+
+@pytest.mark.parametrize("source", [2, 3])
+def test_pending_annual_release_keeps_history_available(monkeypatch, tmp_path, source):
+    monkeypatch.setattr(bulk, "get_bytes", lambda *a, **k: archive(source, latest=YEAR - 1))
+    bulk.prepare(tmp_path, source, {INDICATOR})
+    monkeypatch.setenv(bulk.ENV, str(tmp_path))
+    download = Mock(side_effect=AssertionError("history should come from the live archive"))
+    rows = _worldbank.observations(
+        INDICATOR, ["GBR"], YEAR - 2, YEAR + 1, source=source, download=download,
+    )
+    assert [int(row["date"]) for row in rows] == [YEAR - 2, YEAR - 1]
+    assert bulk.observations(INDICATOR, ["GBR"], YEAR, YEAR, source) is None
+
+
+def test_bulk_rejects_two_missing_annual_releases(monkeypatch, tmp_path):
+    monkeypatch.setattr(bulk, "get_bytes", lambda *a, **k: archive(latest=YEAR - 2))
+    with pytest.raises(ValueError, match="missing recent years"):
+        bulk.prepare(tmp_path, 2, {INDICATOR})
 
 
 def test_bulk_preparation_never_installs_a_partial_indicator_set(monkeypatch, tmp_path):

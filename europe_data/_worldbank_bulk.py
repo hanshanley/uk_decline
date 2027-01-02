@@ -55,7 +55,8 @@ def prepare(directory: Path, source: int, indicators: set[str]) -> None:
             if not set(FIELDS).issubset(fields) or len(fields) != len(set(fields)):
                 raise ValueError(f"World Bank bulk source {source} has invalid columns")
             years = [field for field in fields if re.fullmatch(r"\d{4}", field)]
-            if not years or max(map(int, years)) < date.today().year - 1:
+            # A new calendar year can precede the next annual WDI/WGI release.
+            if not years or max(map(int, years)) < date.today().year - 2:
                 raise ValueError(f"World Bank bulk source {source} is missing recent years")
             found = set()
             handles = {}
@@ -114,7 +115,12 @@ def observations(indicator: str, codes: list[str], start: int, end: int, source:
         reader = csv.DictReader(handle)
         fields = reader.fieldnames or []
         years = [field for field in fields if field.isdigit() and start <= int(field) <= end]
+        last_column = max((int(f) for f in fields if f.isdigit()), default=0)
+        if start > last_column:
+            return None  # Only the API can answer a query beyond the archive.
         latest = min(end, date.today().year - 1)
+        if last_column == date.today().year - 2:
+            latest = min(latest, last_column)
         expected = set(range(max(start, 1960), latest + 1)) if source == 2 else {
             year for year in {1996, 1998, 2000, *range(2002, latest + 1)}
             if start <= year <= latest
